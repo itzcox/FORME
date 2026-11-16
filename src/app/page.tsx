@@ -45,10 +45,26 @@ export default async function Home() {
         </div>
         <div className="category-grid">
           {[
-            ["Women", "women", catalog[0]?.images[0]],
-            ["Men", "men", catalog[4]?.images[0]],
-            ["Footwear", "shoes", catalog[6]?.images[0]],
-            ["Accessories", "accessories", catalog[3]?.images[0]],
+            [
+              "Women",
+              "women",
+              catalog.find((p) => p.department === "Women")?.images[0],
+            ],
+            [
+              "Men",
+              "men",
+              catalog.find((p) => p.department === "Men")?.images[0],
+            ],
+            [
+              "Footwear",
+              "shoes",
+              catalog.find((p) => p.category === "Shoes")?.images[0],
+            ],
+            [
+              "Accessories",
+              "accessories",
+              catalog.find((p) => p.department === "Accessories")?.images[0],
+            ],
           ].map(([title, slug, img]) => (
             <Link className="category" href={`/${slug}`} key={slug}>
               <div className="category-image">

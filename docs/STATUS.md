@@ -37,6 +37,10 @@
 - Real-database concurrency/integration tests, signed Stripe test-mode payment matrix, accessibility audit, real iOS/Safari and hardware testing.
 
 ## Test evidence
-Production build and strict type check pass. Three unit tests cover cart quantity/shape validation, duplicate-variant consolidation and fulfilment transition rules. Four browser tests (two flows on desktop/mobile Chromium) cover shopping variant validation, wishlist persistence, preview payment blocking, catalog filtering and unauthorized admin mutation rejection. Responsive screenshots at 1440, 1024, 768, 390 and 320 show all images loaded and no horizontal overflow.
+Production build and strict type check pass. Five unit tests cover reference catalog provenance and safety, plus cart quantity/shape validation, duplicate-variant consolidation and fulfilment transition rules. Six browser tests (three flows on desktop/mobile Chromium) cover all 12 imported ASOS photos and renamed listings, shopping variant validation, wishlist persistence, preview payment blocking, catalog filtering and unauthorized admin mutation rejection. Responsive screenshots at 1440, 1024, 768, 390 and 320 show all images loaded and no horizontal overflow.
 
 Visual gate findings are recorded separately. The skill's universal marketing-page rules conflict with parts of the owner's specific commerce layout (for example, supplied hero copy, two-column phone catalog, full-bleed editorial imagery and a simple newsletter). No claim is made that the skill gate passed.
+
+
+## Womenswear reference update
+Twelve ASOS DESIGN garments now replace the original women's stand-ins, with new FORME display names, original brand/source links and source-price snapshots. See ASOS-REFERENCES.md. These are non-purchasable preview records, not verified inventory.

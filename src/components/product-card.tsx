@@ -1,6 +1,18 @@
 import Link from "next/link";
 import { WishButton } from "./store";
 import { money, type Product } from "@/lib/catalog";
+const swatchColors: Record<string, string> = {
+  Ink: "#1c1d1b",
+  Stone: "#c6bfb2",
+  Black: "#1c1d1b",
+  Olive: "#68704a",
+  "Deep khaki": "#575b42",
+  Wine: "#642d3b",
+  Silver: "#bfc1c3",
+  Ochre: "#a27a28",
+  Berry: "#7b314d",
+  "Blue stripe": "#47688a",
+};
 export function ProductCard({ product: p }: { product: Product }) {
   return (
     <article className="product-card">
@@ -42,12 +54,7 @@ export function ProductCard({ product: p }: { product: Product }) {
             key={c}
             title={c}
             style={{
-              background:
-                c === "Ink"
-                  ? "#1c1d1b"
-                  : c === "Stone"
-                    ? "#c6bfb2"
-                    : c.toLowerCase(),
+              background: swatchColors[c] || c.toLowerCase(),
             }}
           />
         ))}

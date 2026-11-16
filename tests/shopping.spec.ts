@@ -1,4 +1,41 @@
 import { test, expect } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+test("renamed womenswear references render with working photos", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/women");
+  await expect(page.getByRole("article")).toHaveCount(12);
+  await expect(
+    page.getByText("The midnight column dress", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("combobox", { name: "Filter by Category" }),
+  ).toBeEnabled();
+  const broken = await page.evaluate(async () => {
+    for (const img of document.images) img.loading = "eager";
+    await Promise.all(
+      [...document.images].map((img) => img.decode().catch(() => {})),
+    );
+    return [...document.images]
+      .filter((img) => !img.naturalWidth)
+      .map((img) => img.src);
+  });
+  expect(broken).toEqual([]);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await mkdir("shots", { recursive: true });
+  await page.screenshot({
+    path: `shots/women-${testInfo.project.name}.png`,
+    fullPage: true,
+  });
+  await page.goto("/products/the-midnight-column-dress");
+  await expect(
+    page.getByRole("link", { name: "View original at ASOS" }),
+  ).toHaveAttribute("href", /asos.com\/asos-design\//);
+});
 test("select variant, save piece, edit bag, block preview payment", async ({
   page,
 }) => {
@@ -6,7 +43,7 @@ test("select variant, save piece, edit bag, block preview payment", async ({
   await expect(
     page.getByRole("heading", { name: "Style is in the details." }),
   ).toBeVisible();
-  await page.goto("/products/the-relaxed-shirt");
+  await page.goto("/products/the-midnight-column-dress");
   await page.getByRole("button", { name: "Add to bag", exact: true }).click();
   await expect(
     page.getByText("Choose a size before adding this piece.", { exact: true }),
@@ -21,7 +58,7 @@ test("select variant, save piece, edit bag, block preview payment", async ({
     .click();
   await page.goto("/wishlist");
   await expect(
-    page.getByText("The relaxed cotton shirt", { exact: true }),
+    page.getByText("The midnight column dress", { exact: true }),
   ).toBeVisible();
   await page.goto("/checkout");
   await expect(

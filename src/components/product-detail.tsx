@@ -50,6 +50,9 @@ export function ProductDetail({ product: p }: { product: Product }) {
         <div className="product-info">
           <h1>{p.name}</h1>
           <p className="detail-price">{money(p.price)}</p>
+          {p.source && (
+            <p className="small muted">ASOS reference price · Preview only</p>
+          )}
           <p className="muted">{p.description}</p>
           <p className="option-label">Color — {color}</p>
           <div className="option-row">
@@ -108,6 +111,21 @@ export function ProductDetail({ product: p }: { product: Product }) {
               ? "Preview piece · not available for purchase"
               : "Availability is confirmed at checkout"}
           </div>
+          {p.source && (
+            <p className="small muted" style={{ marginTop: 12 }}>
+              Reference garment: {p.source.brand}. New display name by FORME.{" "}
+              <a
+                className="link"
+                href={p.source.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                View original at ASOS
+              </a>
+              <br />
+              Size options are for preview; availability has not been imported.
+            </p>
+          )}
           <div style={{ position: "relative", height: 48, marginTop: 12 }}>
             <WishButton id={p.id} />
           </div>
