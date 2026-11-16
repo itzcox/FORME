@@ -4,6 +4,7 @@ import {
   useContext,
   useState,
   useEffect,
+  useRef,
   type ReactNode,
 } from "react";
 import Link from "next/link";
@@ -11,6 +12,8 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { X, Minus, Plus, ArrowRight, Heart } from "lucide-react";
 import type { Product } from "@/lib/catalog";
 import { money, bagTotals } from "@/lib/format";
+import { readBag } from "@/lib/browser-storage";
+import { ProductImage } from "./product-image";
 export type BagItem = {
   product: Product;
   size: string;
@@ -18,6 +21,7 @@ export type BagItem = {
   quantity: number;
 };
 type Store = {
+  ready: boolean;
   bag: BagItem[];
   saved: string[];
   add: (p: Product, s: string, c: string) => void;
@@ -31,21 +35,17 @@ export const useStore = () => useContext(Context)!;
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [bag, setBag] = useState<BagItem[]>([]),
     [saved, setSaved] = useState<string[]>([]),
-    [open, setOpen] = useState(false),
+    [open, updateOpen] = useState(false),
     [ready, setReady] = useState(false);
+  const opener = useRef<HTMLElement | null>(null);
+  const setOpen = (value: boolean) => {
+    if (value) opener.current = document.activeElement as HTMLElement | null;
+    updateOpen(value);
+  };
   useEffect(() => {
     try {
       const b = JSON.parse(localStorage.getItem("forme-bag") || "[]");
-      if (Array.isArray(b))
-        setBag(
-          b.filter(
-            (x) =>
-              x.product?.id &&
-              Number.isInteger(x.quantity) &&
-              x.quantity > 0 &&
-              x.quantity <= 10,
-          ),
-        );
+      setBag(readBag(b));
       const s = JSON.parse(localStorage.getItem("forme-saved") || "[]");
       if (Array.isArray(s)) setSaved(s.filter((x) => typeof x === "string"));
     } catch {}
@@ -53,8 +53,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     if (ready) {
-      localStorage.setItem("forme-bag", JSON.stringify(bag));
-      localStorage.setItem("forme-saved", JSON.stringify(saved));
+      try {
+        localStorage.setItem("forme-bag", JSON.stringify(bag));
+        localStorage.setItem("forme-saved", JSON.stringify(saved));
+      } catch {
+        // Storage can be blocked or full; keep this session's bag usable.
+      }
     }
   }, [bag, saved, ready]);
   const add = (product: Product, size: string, color: string) => {
@@ -85,13 +89,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     );
   return (
     <Context.Provider
-      value={{ bag, saved, add, change, toggle, open, setOpen }}
+      value={{ ready, bag, saved, add, change, toggle, open, setOpen }}
     >
       {children}
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Portal>
           <Dialog.Overlay className="overlay" />
-          <Dialog.Content className="drawer">
+          <Dialog.Content
+            className="drawer"
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              if (opener.current?.isConnected) opener.current.focus();
+            }}
+          >
             <div className="drawer-head">
               <Dialog.Title>Your shopping bag</Dialog.Title>
               <Dialog.Close className="icon-button" aria-label="Close bag">
@@ -138,7 +148,7 @@ export function Bag() {
           className="bag-line"
           key={`${x.product.id}-${x.color}-${x.size}`}
         >
-          <img
+          <ProductImage
             src={x.product.images[0]}
             alt={x.product.name}
             width="88"
@@ -183,10 +193,11 @@ export function Bag() {
   );
 }
 export function WishButton({ id }: { id: string }) {
-  const { saved, toggle } = useStore();
+  const { saved, toggle, ready } = useStore();
   return (
     <button
       className="wish icon-button"
+      disabled={!ready}
       aria-label={
         saved.includes(id) ? "Remove from wishlist" : "Save to wishlist"
       }

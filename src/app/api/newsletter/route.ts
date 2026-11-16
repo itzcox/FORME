@@ -17,11 +17,18 @@ export async function POST(req: Request) {
       { message: "Enter a valid email and agree to receive emails." },
       { status: 400 },
     );
-  await database().newsletterSubscription.upsert({
-    where: { email: data.data.email.toLowerCase() },
-    create: { email: data.data.email.toLowerCase() },
-    update: { consentAt: new Date(), unsubscribedAt: null },
-  });
+  try {
+    await database().newsletterSubscription.upsert({
+      where: { email: data.data.email.toLowerCase() },
+      create: { email: data.data.email.toLowerCase() },
+      update: { consentAt: new Date(), unsubscribedAt: null },
+    });
+  } catch {
+    return Response.json(
+      { message: "Unable to save your subscription. Please try again later." },
+      { status: 503 },
+    );
+  }
   return Response.json({
     message:
       "Your subscription has been saved. Every email will include an unsubscribe link.",

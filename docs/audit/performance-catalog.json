@@ -1,0 +1,304 @@
+{
+ "page": "http://127.0.0.1:3001/collections",
+ "partial": false,
+ "results": [
+  {
+   "w": 1440,
+   "rows": [
+    {
+     "name": "host CPU load (before/after)",
+     "value": "87/83 %",
+     "verdict": "WARN",
+     "note": "busy host: timing verdicts capped at WARN, rerun when idle"
+    },
+    {
+     "name": "total transfer",
+     "value": "695.7 KiB",
+     "verdict": "PASS",
+     "note": "html 103.8K  css 7.6K  js 212K  font 44.1K  img 157.5K  other 170.7K"
+    },
+    {
+     "name": "requests",
+     "value": 115,
+     "verdict": "FAIL",
+     "note": "49 by load"
+    },
+    {
+     "name": "images bytes",
+     "value": "157.5 KiB",
+     "verdict": "PASS",
+     "note": "45 files"
+    },
+    {
+     "name": "largest image",
+     "value": "157.5 KiB",
+     "verdict": "PASS",
+     "note": "images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85"
+    },
+    {
+     "name": "JS parsed",
+     "value": "690.2 KiB",
+     "verdict": "WARN",
+     "note": "13 files, 212K gz"
+    },
+    {
+     "name": "CSS",
+     "value": "7.6 KiB",
+     "verdict": "PASS",
+     "note": "1 files"
+    },
+    {
+     "name": "font families",
+     "value": 3,
+     "verdict": "WARN",
+     "note": "Geist, Geist Fallback, Instrument Serif"
+    },
+    {
+     "name": "font files",
+     "value": 2,
+     "verdict": "PASS",
+     "note": "44.1K"
+    },
+    {
+     "name": "font bytes",
+     "value": "44.1 KiB",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "images without width+height",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "below-fold images not lazy",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "oversized images (natural > 2.2x shown)",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL live at load",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL live at bottom",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL peak live",
+     "value": 0,
+     "verdict": "PASS",
+     "note": "0 contexts made in all"
+    },
+    {
+     "name": "long tasks",
+     "value": 4,
+     "verdict": "PASS",
+     "note": "runs 3, 2..4, busy host, max 153ms"
+    },
+    {
+     "name": "blocking time",
+     "value": "188 ms",
+     "verdict": "PASS",
+     "note": "runs 3, 169..300, busy host ms; at load 188ms"
+    },
+    {
+     "name": "FCP (CPU, relative)",
+     "value": "2308 ms",
+     "verdict": "PASS",
+     "note": "runs 3, 1528..2856, busy host"
+    },
+    {
+     "name": "LCP (CPU, relative)",
+     "value": "2308 ms",
+     "verdict": "PASS",
+     "note": "runs 3, 1528..2856, busy host, h1.page-title"
+    },
+    {
+     "name": "layout shift",
+     "value": "0.000",
+     "verdict": "PASS",
+     "note": "runs 3, 0.000..0.000; at load 0.000"
+    },
+    {
+     "name": "modules loaded, never mounted",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "broken requests",
+     "value": 44,
+     "verdict": "FAIL",
+     "note": "210682728-1-brown/?$n_480w$&wid=476&fit=constrain, 211067639-1-choc/?$n_480w$&wid=476&fit=constrain, 211067641-1-khaki/?$n_480w$&wid=476&fit=constrain"
+    },
+    {
+     "name": "page height",
+     "value": "7.4 screens",
+     "verdict": "PASS",
+     "note": "DOM 1103 nodes"
+    }
+   ]
+  },
+  {
+   "w": 390,
+   "rows": [
+    {
+     "name": "host CPU load (before/after)",
+     "value": "87/83 %",
+     "verdict": "WARN",
+     "note": "busy host: timing verdicts capped at WARN, rerun when idle"
+    },
+    {
+     "name": "total transfer",
+     "value": "705.6 KiB",
+     "verdict": "PASS",
+     "note": "html 103.8K  css 7.6K  js 212K  font 44.1K  img 157.3K  other 180.9K"
+    },
+    {
+     "name": "requests",
+     "value": 122,
+     "verdict": "FAIL",
+     "note": "35 by load"
+    },
+    {
+     "name": "images bytes",
+     "value": "157.3 KiB",
+     "verdict": "PASS",
+     "note": "45 files"
+    },
+    {
+     "name": "largest image",
+     "value": "157.3 KiB",
+     "verdict": "PASS",
+     "note": "images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85"
+    },
+    {
+     "name": "JS parsed",
+     "value": "690.2 KiB",
+     "verdict": "WARN",
+     "note": "13 files, 212K gz"
+    },
+    {
+     "name": "CSS",
+     "value": "7.6 KiB",
+     "verdict": "PASS",
+     "note": "1 files"
+    },
+    {
+     "name": "font families",
+     "value": 2,
+     "verdict": "PASS",
+     "note": "Geist, Instrument Serif"
+    },
+    {
+     "name": "font files",
+     "value": 2,
+     "verdict": "PASS",
+     "note": "44.1K"
+    },
+    {
+     "name": "font bytes",
+     "value": "44.1 KiB",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "images without width+height",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "below-fold images not lazy",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "oversized images (natural > 2.2x shown)",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL live at load",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL live at bottom",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL peak live",
+     "value": 0,
+     "verdict": "PASS",
+     "note": "0 contexts made in all"
+    },
+    {
+     "name": "long tasks",
+     "value": 3,
+     "verdict": "PASS",
+     "note": "runs 3, 3..4, busy host, max 224ms"
+    },
+    {
+     "name": "blocking time",
+     "value": "167 ms",
+     "verdict": "PASS",
+     "note": "runs 3, 114..264, busy host ms; at load 167ms"
+    },
+    {
+     "name": "FCP (CPU, relative)",
+     "value": "448 ms",
+     "verdict": "PASS",
+     "note": "runs 3, 420..500, busy host"
+    },
+    {
+     "name": "LCP (CPU, relative)",
+     "value": "448 ms",
+     "verdict": "PASS",
+     "note": "runs 3, 420..500, busy host, h1.page-title"
+    },
+    {
+     "name": "layout shift",
+     "value": "0.000",
+     "verdict": "PASS",
+     "note": "runs 3, 0.000..0.000; at load 0.000"
+    },
+    {
+     "name": "modules loaded, never mounted",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "broken requests",
+     "value": 44,
+     "verdict": "FAIL",
+     "note": "210682728-1-brown/?$n_480w$&wid=476&fit=constrain, 211067639-1-choc/?$n_480w$&wid=476&fit=constrain, 211067641-1-khaki/?$n_480w$&wid=476&fit=constrain"
+    },
+    {
+     "name": "page height",
+     "value": "10.4 screens",
+     "verdict": "PASS",
+     "note": "DOM 1103 nodes"
+    }
+   ]
+  }
+ ]
+}

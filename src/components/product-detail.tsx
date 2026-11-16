@@ -6,12 +6,13 @@ import { sectionFor, sectionLabels } from "@/lib/taxonomy";
 import { useStore, WishButton } from "./store";
 import type { Product } from "@/lib/catalog";
 import { money } from "@/lib/format";
+import { ProductImage } from "./product-image";
 export function ProductDetail({ product: p }: { product: Product }) {
   const [size, setSize] = useState(""),
     [color, setColor] = useState(p.colors[0]),
     [photo, setPhoto] = useState(0),
     [error, setError] = useState("");
-  const { add } = useStore();
+  const { add, ready } = useStore();
   return (
     <div className="page">
       <div className="breadcrumbs">
@@ -29,7 +30,8 @@ export function ProductDetail({ product: p }: { product: Product }) {
             rel="noreferrer"
             aria-label="Open full size product image"
           >
-            <img
+            <ProductImage
+              key={p.images[photo]}
               src={p.images[photo]}
               alt={`${p.name}, view ${photo + 1}`}
               width="900"
@@ -59,7 +61,7 @@ export function ProductDetail({ product: p }: { product: Product }) {
           )}
           <p className="muted">{p.description}</p>
           <p className="option-label">Color — {color}</p>
-          <div className="option-row">
+          <div className="option-row" role="group" aria-label="Color">
             {p.colors.map((c, i) => (
               <button
                 aria-pressed={color === c}
@@ -79,7 +81,7 @@ export function ProductDetail({ product: p }: { product: Product }) {
               Size guide
             </a>
           </div>
-          <div className="option-row" aria-label="Size">
+          <div className="option-row" role="group" aria-label="Size">
             {p.sizes.map((s) => (
               <button
                 aria-pressed={size === s}
@@ -100,6 +102,7 @@ export function ProductDetail({ product: p }: { product: Product }) {
           )}
           <button
             className="button add-button"
+            disabled={!ready}
             onClick={() => {
               if (!size) {
                 setError("Choose a size before adding this piece.");

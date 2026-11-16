@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { transitions } from "@/lib/commerce";
+import { transitions, requiresEvidence } from "@/lib/commerce";
 export function AdminForm({
   kind,
   productId,
@@ -214,7 +214,7 @@ export function OrderControls({ id, status }: { id: string; status: string }) {
         <input
           value={reference}
           onChange={(e) => setReference(e.target.value)}
-          required={next === "SHIPPED"}
+          required={requiresEvidence(next)}
         />
       </label>
       <button className="button" disabled={busy}>

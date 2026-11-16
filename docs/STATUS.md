@@ -1,5 +1,9 @@
 # Delivery status
 
+## Latest full audit
+
+See [WEBSITE-AUDIT.md](WEBSITE-AUDIT.md) for the current feature matrix, confirmed fixes, security concerns, test evidence and screenshot gallery. The preview remains **not production-ready**. Browser interactions pass; PostgreSQL/Clerk/Stripe service-backed flows are unverified, external ASOS media is unreliable, and payment reconciliation plus several admin modules remain launch blockers. Keep commerce disabled.
+
 ## Working in the no-services preview
 - Owner's Chalk & Ink palette and Instrument Serif / Geist typography.
 - Editorial homepage in the requested section order; curated edit instead of fabricated bestsellers.

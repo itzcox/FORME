@@ -2,6 +2,7 @@ import Link from "next/link";
 import { WishButton } from "./store";
 import type { Product } from "@/lib/catalog";
 import { money } from "@/lib/format";
+import { ProductImage } from "./product-image";
 const swatchColors: Record<string, string> = {
   Ink: "#1c1d1b",
   Stone: "#c6bfb2",
@@ -19,7 +20,7 @@ export function ProductCard({ product: p }: { product: Product }) {
     <article className="product-card">
       <div className="product-photo">
         <Link href={`/products/${p.slug}`}>
-          <img
+          <ProductImage
             src={p.images[0]}
             alt={p.name}
             width="600"
@@ -48,6 +49,7 @@ export function ProductCard({ product: p }: { product: Product }) {
       </div>
       <div
         className="swatches"
+        role="group"
         aria-label={`Available colors: ${p.colors.join(", ")}`}
       >
         {p.colors.map((c) => (
@@ -55,7 +57,14 @@ export function ProductCard({ product: p }: { product: Product }) {
             key={c}
             title={c}
             style={{
-              background: swatchColors[c] || c.toLowerCase(),
+              background:
+                swatchColors[c] ||
+                c
+                  .match(
+                    /^(white|black|blue|red|green|brown|pink|purple|silver|gold|grey|gray|navy|beige|tan|ivory|khaki)\b/i,
+                  )?.[0]
+                  .toLowerCase() ||
+                "var(--stone)",
             }}
           />
         ))}

@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "content-security-policy": null,
+    "strict-transport-security": null,
+    "x-powered-by": null
+  }
+}

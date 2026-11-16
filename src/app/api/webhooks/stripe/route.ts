@@ -46,6 +46,8 @@ export async function POST(req: Request) {
           include: { items: true },
         });
         if (!order) throw new Error("Unknown order");
+        if (order.sessionId && order.sessionId !== checkout.id)
+          throw new Error("Checkout session does not match");
         if (locked.count === 1) {
           if (
             event.type === "checkout.session.expired" ||

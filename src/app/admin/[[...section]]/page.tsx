@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { administrator } from "@/lib/security";
 import { database } from "@/lib/db";
 import { money } from "@/lib/catalog";
@@ -30,6 +31,11 @@ export default async function Admin({
   const parts = (await params).section || [],
     section = parts[0] || "overview",
     user = await administrator();
+  if (
+    !navigation.includes(section) ||
+    parts.length > (section === "orders" ? 2 : 1)
+  )
+    notFound();
   let content: React.ReactNode;
   if (!user || !process.env.DATABASE_URL)
     content = (

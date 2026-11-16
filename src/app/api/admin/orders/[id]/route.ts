@@ -1,6 +1,6 @@
 import { administrator, sameOrigin } from "@/lib/security";
 import { database } from "@/lib/db";
-import { canTransition } from "@/lib/commerce";
+import { canTransition, requiresEvidence } from "@/lib/commerce";
 import { z } from "zod";
 export async function PATCH(
   req: Request,
@@ -18,7 +18,7 @@ export async function PATCH(
         "OUT_FOR_DELIVERY",
         "DELIVERED",
       ]),
-      reference: z.string().max(200).optional(),
+      reference: z.string().trim().max(200).optional(),
     })
     .safeParse(await req.json().catch(() => null));
   if (!input.success)
@@ -38,8 +38,8 @@ export async function PATCH(
           latest && latest !== "PAYMENT_CONFIRMED" ? latest : "UNFULFILLED";
         if (!canTransition(current, input.data.status))
           throw new Error("Invalid fulfilment transition");
-        if (input.data.status === "SHIPPED" && !input.data.reference)
-          throw new Error("Shipping reference required");
+        if (requiresEvidence(input.data.status) && !input.data.reference)
+          throw new Error("Shipping or delivery evidence required");
         await tx.trackingEvent.create({
           data: {
             orderId: id,
@@ -52,7 +52,12 @@ export async function PATCH(
           where: { id },
           data: ["OUT_FOR_DELIVERY", "DELIVERED"].includes(input.data.status)
             ? { deliveryStatus: input.data.status }
-            : { fulfilmentStatus: input.data.status },
+            : {
+                fulfilmentStatus: input.data.status,
+                ...(input.data.status === "SHIPPED"
+                  ? { deliveryStatus: "IN_TRANSIT" }
+                  : {}),
+              },
         });
         await tx.auditLog.create({
           data: {

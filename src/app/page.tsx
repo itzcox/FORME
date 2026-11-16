@@ -5,6 +5,7 @@ import { campaign, editorial } from "@/lib/catalog";
 import { ProductCard } from "@/components/product-card";
 import { Newsletter } from "@/components/newsletter";
 import { sectionFor } from "@/lib/taxonomy";
+import { ProductImage } from "@/components/product-image";
 export default async function Home() {
   const catalog = await products();
   return (
@@ -70,7 +71,7 @@ export default async function Home() {
             <Link className="category" href={`/${slug}`} key={slug}>
               <div className="category-image">
                 {img && (
-                  <img
+                  <ProductImage
                     src={img}
                     alt={`${title} collection`}
                     loading="lazy"

@@ -27,7 +27,13 @@ test("every category has 22 working product images", async ({
         );
         return photos
           .filter((image) => !image.naturalWidth)
-          .map((image) => image.src);
+          .map((image) => image.src)
+          .concat(
+            [...document.querySelectorAll(".photo-unavailable")].map(
+              (image) =>
+                image.getAttribute("aria-label") || "Unavailable photo",
+            ),
+          );
       });
       if (images.length) broken.push({ category: category.href, images });
       expect(

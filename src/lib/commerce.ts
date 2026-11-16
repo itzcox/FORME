@@ -37,3 +37,6 @@ export const transitions: Record<string, string[]> = {
 export function canTransition(from: string, to: string) {
   return transitions[from]?.includes(to) ?? false;
 }
+export function requiresEvidence(status: string) {
+  return ["SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"].includes(status);
+}

@@ -61,6 +61,14 @@ export function Header() {
                       </Link>
                     ))}
                   </nav>
+                  <nav aria-label="Your account">
+                    <Link href="/wishlist" onClick={() => setMenu(false)}>
+                      Wishlist <Arrow />
+                    </Link>
+                    <Link href="/account" onClick={() => setMenu(false)}>
+                      Account <Arrow />
+                    </Link>
+                  </nav>
                 </Dialog.Content>
               </Dialog.Portal>
             </Dialog.Root>

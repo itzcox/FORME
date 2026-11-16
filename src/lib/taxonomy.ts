@@ -8,6 +8,17 @@ export function sectionFor(product: {
   if (product.section) return product.section;
   if (product.category === "Shoes") return "shoes";
   if (product.category === "Bags") return "bags";
+  for (const slug of ["shoes", "bags"]) {
+    if (
+      catalogSections
+        .find((section) => section.slug === slug)
+        ?.categories.some(
+          (category) =>
+            category.label.toLowerCase() === product.category.toLowerCase(),
+        )
+    )
+      return slug;
+  }
   return product.department.toLowerCase();
 }
 export const sectionLabels: Record<string, string> = {

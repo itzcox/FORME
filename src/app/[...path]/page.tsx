@@ -57,9 +57,17 @@ export default async function Route({
     root = path[0],
     query = await searchParams;
   if (!root) notFound();
+  if (root !== "account" && !labels[root] && path.length > 1) notFound();
+  if (
+    root === "account" &&
+    (path.length > 2 || (path[1] && !["settings", "orders"].includes(path[1])))
+  )
+    notFound();
   if (labels[root]) {
     const all = await products();
     const section = catalogSections.find((s) => s.slug === root);
+    if (path.length > (section ? (path[1] === "clothing" ? 3 : 2) : 1))
+      notFound();
     const requestedCategory = path[1] === "clothing" ? path[2] : path[1];
     const category = section?.categories.find(
       (c) => c.slug === requestedCategory,
@@ -83,7 +91,7 @@ export default async function Route({
       })) || [];
     return (
       <Catalog
-        key={path.join("/")}
+        key={`${path.join("/")}?${query.q || ""}`}
         items={items}
         title={category ? category.label : labels[root]}
         query={query.q || ""}

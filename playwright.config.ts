@@ -14,6 +14,7 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop" },
+    { name: "tablet", use: { viewport: { width: 768, height: 1024 } } },
     { name: "mobile", use: { ...devices["Pixel 7"], channel: "msedge" } },
   ],
 });
