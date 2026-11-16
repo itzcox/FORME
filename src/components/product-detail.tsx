@@ -2,8 +2,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import { sectionFor, sectionLabels } from "@/lib/taxonomy";
 import { useStore, WishButton } from "./store";
-import { money, type Product } from "@/lib/catalog";
+import type { Product } from "@/lib/catalog";
+import { money } from "@/lib/format";
 export function ProductDetail({ product: p }: { product: Product }) {
   const [size, setSize] = useState(""),
     [color, setColor] = useState(p.colors[0]),
@@ -14,8 +16,10 @@ export function ProductDetail({ product: p }: { product: Product }) {
     <div className="page">
       <div className="breadcrumbs">
         <Link href="/">Home</Link> /{" "}
-        <Link href={`/${p.department.toLowerCase()}`}>{p.department}</Link> /{" "}
-        {p.name}
+        <Link href={`/${sectionFor(p)}`}>
+          {sectionLabels[sectionFor(p)] || p.department}
+        </Link>{" "}
+        / {p.name}
       </div>
       <div className="detail">
         <div className="gallery">
@@ -49,7 +53,7 @@ export function ProductDetail({ product: p }: { product: Product }) {
         </div>
         <div className="product-info">
           <h1>{p.name}</h1>
-          <p className="detail-price">{money(p.price)}</p>
+          <p className="detail-price">{money(p.price, p.currency)}</p>
           {p.source && (
             <p className="small muted">ASOS reference price · Preview only</p>
           )}
@@ -113,7 +117,7 @@ export function ProductDetail({ product: p }: { product: Product }) {
           </div>
           {p.source && (
             <p className="small muted" style={{ marginTop: 12 }}>
-              Reference garment: {p.source.brand}. New display name by FORME.{" "}
+              Reference product: {p.source.brand}. New display name by FORME.{" "}
               <a
                 className="link"
                 href={p.source.url}
@@ -124,6 +128,12 @@ export function ProductDetail({ product: p }: { product: Product }) {
               </a>
               <br />
               Size options are for preview; availability has not been imported.
+              {p.source.availability && (
+                <>
+                  <br />
+                  {p.source.availability}.
+                </>
+              )}
             </p>
           )}
           <div style={{ position: "relative", height: 48, marginTop: 12 }}>

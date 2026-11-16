@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Bag, useStore } from "./store";
-import { money } from "@/lib/catalog";
+import { money, bagTotals } from "@/lib/format";
 export function Checkout({ cart = false }: { cart?: boolean }) {
   const { bag } = useStore();
   const [error, setError] = useState(""),
@@ -35,12 +35,12 @@ export function Checkout({ cart = false }: { cart?: boolean }) {
         </div>
         <aside className="summary-panel">
           <h2>Order summary</h2>
-          <p className="between">
-            <span>Subtotal</span>
-            <span>
-              {money(bag.reduce((t, x) => t + x.quantity * x.product.price, 0))}
-            </span>
-          </p>
+          {bagTotals(bag).map(({ currency, total }) => (
+            <p className="between" key={currency}>
+              <span>Subtotal · {currency}</span>
+              <span>{money(total, currency)}</span>
+            </p>
+          ))}
           <p className="between small muted">
             <span>Shipping & tax</span>
             <span>Calculated at checkout</span>

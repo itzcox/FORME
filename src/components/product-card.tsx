@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { WishButton } from "./store";
-import { money, type Product } from "@/lib/catalog";
+import type { Product } from "@/lib/catalog";
+import { money } from "@/lib/format";
 const swatchColors: Record<string, string> = {
   Ink: "#1c1d1b",
   Stone: "#c6bfb2",
@@ -43,7 +44,7 @@ export function ProductCard({ product: p }: { product: Product }) {
       </div>
       <div className="product-meta">
         <Link href={`/products/${p.slug}`}>{p.name}</Link>
-        <span>{money(p.price)}</span>
+        <span>{money(p.price, p.currency)}</span>
       </div>
       <div
         className="swatches"

@@ -22,7 +22,7 @@
 - Owned order history and tracking; newsletter consent persistence and token unsubscribe.
 
 ## Not implemented / not ready for launch
-- Full catalog import, nested category/collection records, tags and detailed product attributes.
+- Production catalog import into PostgreSQL, nested category/collection records, tags and detailed product attributes.
 - Real photography, variant-specific image associations, verified composition/fit/measurements, mobile swipe gallery, reviews and recently viewed.
 - Product editing form, media uploads/Cloudinary, advanced catalog management.
 - Complete customer/address/discount/collection/content/support/settings admin modules; richer analytics and charts.
@@ -44,3 +44,11 @@ Visual gate findings are recorded separately. The skill's universal marketing-pa
 
 ## Womenswear reference update
 Twelve ASOS DESIGN garments now replace the original women's stand-ins, with new FORME display names, original brand/source links and source-price snapshots. See ASOS-REFERENCES.md. These are non-purchasable preview records, not verified inventory.
+
+
+## Expanded catalog update
+The preview now contains exactly 22 distinct products in each of the 48 categories from the master brief: Women 286, Men 242, Footwear 176, Bags 154, Accessories 198. Total: 1,056 unique source product IDs and photographs. All have new display names and original ASOS brand/source metadata. The original 12 renamed ASOS pieces and their routes are preserved inside these counts.
+
+All category routes and category directories are implemented, with 44-item incremental loading for main sections. Six UK-only watch references retain GBP prices and region-availability notes; no exchange-rate conversion is invented. Bag subtotals are grouped by currency. Nine unit tests verify the catalog contract, distinct source identities, genuine watch types, money precision, separate currency totals and the commerce trust boundary. The full browser matrix decoded all 1,056 images and verified 22 items on all 48 category pages. Separate mobile/desktop checks cover browsing, filters, wishlist, bag, disabled preview purchases and admin access.
+
+Source snapshots are in `src/data/asos-source.json`; `pnpm catalog:build` validates and regenerates `asos-products.json` and `catalog-taxonomy.json`. Coordinating outfits may be listed as separate co-ord pieces; their display names and original descriptions do not promise a complete set.

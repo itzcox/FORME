@@ -9,7 +9,8 @@ import {
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X, Minus, Plus, ArrowRight, Heart } from "lucide-react";
-import { money, type Product } from "@/lib/catalog";
+import type { Product } from "@/lib/catalog";
+import { money, bagTotals } from "@/lib/format";
 export type BagItem = {
   product: Product;
   size: string;
@@ -102,14 +103,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             </Dialog.Description>
             <Bag />
             <div className="drawer-bottom">
-              <p className="between">
-                Subtotal{" "}
-                <span>
-                  {money(
-                    bag.reduce((t, x) => t + x.product.price * x.quantity, 0),
-                  )}
-                </span>
-              </p>
+              {bagTotals(bag).map(({ currency, total }) => (
+                <p className="between" key={currency}>
+                  <span>Subtotal · {currency}</span>
+                  <span>{money(total, currency)}</span>
+                </p>
+              ))}
               <p className="small muted">
                 Shipping and taxes calculated at checkout
               </p>
@@ -150,7 +149,7 @@ export function Bag() {
             <p className="muted small">
               {x.color} / {x.size}
             </p>
-            <p>{money(x.product.price)}</p>
+            <p>{money(x.product.price, x.product.currency)}</p>
             <div className="quantity">
               <button
                 aria-label={`Decrease ${x.product.name} quantity`}

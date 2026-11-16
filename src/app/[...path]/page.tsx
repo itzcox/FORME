@@ -6,7 +6,8 @@ import { Checkout } from "@/components/checkout";
 import { products } from "@/lib/products";
 import { identity } from "@/lib/security";
 import { database } from "@/lib/db";
-import { money } from "@/lib/catalog";
+import { money } from "@/lib/format";
+import { catalogSections, sectionFor } from "@/lib/taxonomy";
 const labels: Record<string, string> = {
   "new-arrivals": "New arrivals",
   women: "Women",
@@ -57,28 +58,41 @@ export default async function Route({
     query = await searchParams;
   if (!root) notFound();
   if (labels[root]) {
-    let items = await products();
-    if (root === "women" || root === "men")
-      items = items.filter((p) => p.department.toLowerCase() === root);
-    if (root === "shoes") items = items.filter((p) => p.category === "Shoes");
-    if (root === "bags") items = items.filter((p) => p.category === "Bags");
-    if (root === "accessories")
-      items = items.filter((p) => p.department === "Accessories");
-    if (root === "sale") items = [];
-    if (path[1] && path[1] !== "clothing") {
-      const child = path[1];
+    const all = await products();
+    const section = catalogSections.find((s) => s.slug === root);
+    const requestedCategory = path[1] === "clothing" ? path[2] : path[1];
+    const category = section?.categories.find(
+      (c) => c.slug === requestedCategory,
+    );
+    if (section && requestedCategory && !category) notFound();
+    let items = section ? all.filter((p) => sectionFor(p) === root) : all;
+    if (category)
       items = items.filter(
         (p) =>
-          p.category.toLowerCase() === child ||
-          (child === "accessories" && p.department === "Accessories"),
+          p.categorySlug === category.slug || p.category === category.label,
       );
-    }
+    if (root === "sale") items = [];
+    const categories =
+      section?.categories.map((c) => ({
+        ...c,
+        count: all.filter(
+          (p) =>
+            sectionFor(p) === root &&
+            (p.categorySlug === c.slug || p.category === c.label),
+        ).length,
+      })) || [];
     return (
       <Catalog
+        key={path.join("/")}
         items={items}
-        title={labels[root]}
+        title={category ? category.label : labels[root]}
         query={query.q || ""}
         wishlist={root === "wishlist"}
+        categories={categories}
+        parent={
+          category ? { label: labels[root], href: `/${root}` } : undefined
+        }
+        activeCategory={category?.slug}
       />
     );
   }

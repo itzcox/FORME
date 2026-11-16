@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "catalog:build": "node scripts/build-reference-catalog.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

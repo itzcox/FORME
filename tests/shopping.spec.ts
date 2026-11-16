@@ -3,11 +3,9 @@ import { mkdir } from "node:fs/promises";
 test("renamed womenswear references render with working photos", async ({
   page,
 }, testInfo) => {
-  await page.goto("/women");
-  await expect(page.getByRole("article")).toHaveCount(12);
-  await expect(
-    page.getByText("The midnight column dress", { exact: true }),
-  ).toBeVisible();
+  await page.goto("/women/dresses");
+  await expect(page.getByRole("article")).toHaveCount(22);
+  await expect(page.getByText("The midnight column dress", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("combobox", { name: "Filter by Category" }),
   ).toBeEnabled();
@@ -57,9 +55,7 @@ test("select variant, save piece, edit bag, block preview payment", async ({
     .getByRole("button", { name: "Save to wishlist" })
     .click();
   await page.goto("/wishlist");
-  await expect(
-    page.getByText("The midnight column dress", { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByText("The midnight column dress", { exact: true })).toBeVisible();
   await page.goto("/checkout");
   await expect(
     page.getByRole("button", { name: "Continue to secure payment" }),
@@ -79,8 +75,8 @@ test("catalog filtering and administration boundary", async ({ page }) => {
   await page.goto("/new-arrivals");
   await page
     .getByRole("combobox", { name: "Filter by Category" })
-    .selectOption("Bags");
-  await expect(page.getByText("1 piece", { exact: true })).toBeVisible();
+    .selectOption("Handbags");
+  await expect(page.getByText("22 pieces", { exact: true })).toBeVisible();
   await page.goto("/admin");
   await expect(
     page.getByText("Administration is protected.", { exact: false }),

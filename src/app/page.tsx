@@ -4,6 +4,7 @@ import { products } from "@/lib/products";
 import { campaign, editorial } from "@/lib/catalog";
 import { ProductCard } from "@/components/product-card";
 import { Newsletter } from "@/components/newsletter";
+import { sectionFor } from "@/lib/taxonomy";
 export default async function Home() {
   const catalog = await products();
   return (
@@ -48,22 +49,22 @@ export default async function Home() {
             [
               "Women",
               "women",
-              catalog.find((p) => p.department === "Women")?.images[0],
+              catalog.find((p) => sectionFor(p) === "women")?.images[0],
             ],
             [
               "Men",
               "men",
-              catalog.find((p) => p.department === "Men")?.images[0],
+              catalog.find((p) => sectionFor(p) === "men")?.images[0],
             ],
             [
               "Footwear",
               "shoes",
-              catalog.find((p) => p.category === "Shoes")?.images[0],
+              catalog.find((p) => sectionFor(p) === "shoes")?.images[0],
             ],
             [
               "Accessories",
               "accessories",
-              catalog.find((p) => p.department === "Accessories")?.images[0],
+              catalog.find((p) => sectionFor(p) === "accessories")?.images[0],
             ],
           ].map(([title, slug, img]) => (
             <Link className="category" href={`/${slug}`} key={slug}>

@@ -1,0 +1,368 @@
+[
+  {
+    "slug": "women",
+    "label": "Women",
+    "categories": [
+      {
+        "slug": "t-shirts",
+        "label": "T-Shirts",
+        "href": "/women/t-shirts",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/tops/t-shirts-vests/cat/?cid=4718"
+      },
+      {
+        "slug": "shirts",
+        "label": "Shirts",
+        "href": "/women/shirts",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/tops/shirts/cat/?cid=15200"
+      },
+      {
+        "slug": "tops",
+        "label": "Tops",
+        "href": "/women/tops",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/tops/cat/?cid=4169"
+      },
+      {
+        "slug": "hoodies",
+        "label": "Hoodies",
+        "href": "/women/hoodies",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/hoodies-sweatshirts/cat/?cid=11321"
+      },
+      {
+        "slug": "knitwear",
+        "label": "Knitwear",
+        "href": "/women/knitwear",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/jumpers-cardigans/cat/?cid=2637"
+      },
+      {
+        "slug": "jackets",
+        "label": "Jackets",
+        "href": "/women/jackets",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/coats-jackets/cat/?cid=2641"
+      },
+      {
+        "slug": "coats",
+        "label": "Coats",
+        "href": "/women/coats",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/coats-jackets/coats/cat/?cid=11893"
+      },
+      {
+        "slug": "jeans",
+        "label": "Jeans",
+        "href": "/women/jeans",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/jeans/cat/?cid=3630"
+      },
+      {
+        "slug": "trousers",
+        "label": "Trousers",
+        "href": "/women/trousers",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/trousers-leggings/cat/?cid=2640"
+      },
+      {
+        "slug": "shorts",
+        "label": "Shorts",
+        "href": "/women/shorts",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/shorts/cat/?cid=9263"
+      },
+      {
+        "slug": "skirts",
+        "label": "Skirts",
+        "href": "/women/skirts",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/skirts/cat/?cid=2639"
+      },
+      {
+        "slug": "dresses",
+        "label": "Dresses",
+        "href": "/women/dresses",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/dresses/cat/?cid=8799"
+      },
+      {
+        "slug": "matching-sets",
+        "label": "Matching Sets",
+        "href": "/women/matching-sets",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/co-ords/cat/?cid=19632"
+      }
+    ]
+  },
+  {
+    "slug": "men",
+    "label": "Men",
+    "categories": [
+      {
+        "slug": "t-shirts",
+        "label": "T-Shirts",
+        "href": "/men/t-shirts",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/t-shirts-vests/cat/?cid=7616&iscurated=true"
+      },
+      {
+        "slug": "shirts",
+        "label": "Shirts",
+        "href": "/men/shirts",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/shirts/cat/?cid=3602"
+      },
+      {
+        "slug": "hoodies",
+        "label": "Hoodies",
+        "href": "/men/hoodies",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/hoodies-sweatshirts/cat/?cid=5668"
+      },
+      {
+        "slug": "sweatshirts",
+        "label": "Sweatshirts",
+        "href": "/men/sweatshirts",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/hoodies-sweatshirts/sweatshirts/cat/?cid=15426"
+      },
+      {
+        "slug": "knitwear",
+        "label": "Knitwear",
+        "href": "/men/knitwear",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/jumpers-cardigans/cat/?cid=7617"
+      },
+      {
+        "slug": "jackets",
+        "label": "Jackets",
+        "href": "/men/jackets",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/jackets-coats/jackets/cat/?cid=51446&ctaref=hp%7Cmw%7Clinks%7C17"
+      },
+      {
+        "slug": "coats",
+        "label": "Coats",
+        "href": "/men/coats",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/jackets-coats/coats/cat/?cid=51445&ctaref=hp%7Cmw%7Clinks%7C9"
+      },
+      {
+        "slug": "jeans",
+        "label": "Jeans",
+        "href": "/men/jeans",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/jeans/cat/?cid=4208"
+      },
+      {
+        "slug": "trousers",
+        "label": "Trousers",
+        "href": "/men/trousers",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/trousers-chinos/cat/?cid=4910"
+      },
+      {
+        "slug": "shorts",
+        "label": "Shorts",
+        "href": "/men/shorts",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/shorts/cat/?cid=7078"
+      },
+      {
+        "slug": "matching-sets",
+        "label": "Matching Sets",
+        "href": "/men/matching-sets",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/co-ords/cat/?cid=28291"
+      }
+    ]
+  },
+  {
+    "slug": "shoes",
+    "label": "Footwear",
+    "categories": [
+      {
+        "slug": "sneakers",
+        "label": "Sneakers",
+        "href": "/shoes/sneakers",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/shoes/trainers/cat/?cid=6456"
+      },
+      {
+        "slug": "boots",
+        "label": "Boots",
+        "href": "/shoes/boots",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/shoes/boots/cat/?cid=6455"
+      },
+      {
+        "slug": "loafers",
+        "label": "Loafers",
+        "href": "/shoes/loafers",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/shoes-boots-trainers/loafers/cat/?cid=11247"
+      },
+      {
+        "slug": "heels",
+        "label": "Heels",
+        "href": "/shoes/heels",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/shoes/heels/cat/?cid=6461"
+      },
+      {
+        "slug": "sandals",
+        "label": "Sandals",
+        "href": "/shoes/sandals",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/shoes-boots-trainers/sandals/cat/?cid=6593"
+      },
+      {
+        "slug": "flats",
+        "label": "Flats",
+        "href": "/shoes/flats",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/shoes/ballet-pumps/cat/?cid=13685"
+      },
+      {
+        "slug": "formal-shoes",
+        "label": "Formal Shoes",
+        "href": "/shoes/formal-shoes",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/shoes-boots-trainers/smart-shoes/cat/?cid=5773"
+      },
+      {
+        "slug": "casual-shoes",
+        "label": "Casual Shoes",
+        "href": "/shoes/casual-shoes",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/shoes-boots-trainers/boat-shoes/cat/?cid=10315"
+      }
+    ]
+  },
+  {
+    "slug": "bags",
+    "label": "Bags",
+    "categories": [
+      {
+        "slug": "handbags",
+        "label": "Handbags",
+        "href": "/bags/handbags",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/bags-purses/cat/?cid=8730"
+      },
+      {
+        "slug": "tote-bags",
+        "label": "Tote Bags",
+        "href": "/bags/tote-bags",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/bags-purses/tote-bags/cat/?cid=15142"
+      },
+      {
+        "slug": "crossbody-bags",
+        "label": "Crossbody Bags",
+        "href": "/bags/crossbody-bags",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/bags-purses/cross-body-bags/cat/?cid=15121"
+      },
+      {
+        "slug": "shoulder-bags",
+        "label": "Shoulder Bags",
+        "href": "/bags/shoulder-bags",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/bags-purses/shoulder-bags/cat/?cid=11307"
+      },
+      {
+        "slug": "backpacks",
+        "label": "Backpacks",
+        "href": "/bags/backpacks",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/bags/backpacks/cat/?cid=12888"
+      },
+      {
+        "slug": "clutches",
+        "label": "Clutches",
+        "href": "/bags/clutches",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/bags-purses/clutches/cat/?cid=11305"
+      },
+      {
+        "slug": "travel-bags",
+        "label": "Travel Bags",
+        "href": "/bags/travel-bags",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/bags/duffle-bags/cat/?cid=13241"
+      }
+    ]
+  },
+  {
+    "slug": "accessories",
+    "label": "Accessories",
+    "categories": [
+      {
+        "slug": "sunglasses",
+        "label": "Sunglasses",
+        "href": "/accessories/sunglasses",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/accessories/sunglasses/cat/?cid=4545"
+      },
+      {
+        "slug": "jewelry",
+        "label": "Jewelry",
+        "href": "/accessories/jewelry",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/jewellery/cat/?cid=4175"
+      },
+      {
+        "slug": "watches",
+        "label": "Watches",
+        "href": "/accessories/watches",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/search/?q=watches&refine=floor%3A1001%2C2001"
+      },
+      {
+        "slug": "belts",
+        "label": "Belts",
+        "href": "/accessories/belts",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/accessories/belts/cat/?cid=6448"
+      },
+      {
+        "slug": "hats",
+        "label": "Hats",
+        "href": "/accessories/hats",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/accessories/hats/cat/?cid=6449"
+      },
+      {
+        "slug": "scarves",
+        "label": "Scarves",
+        "href": "/accessories/scarves",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/accessories/scarves/cat/?cid=6452"
+      },
+      {
+        "slug": "wallets",
+        "label": "Wallets",
+        "href": "/accessories/wallets",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/men/accessories/wallets/cat/?cid=6516"
+      },
+      {
+        "slug": "socks",
+        "label": "Socks",
+        "href": "/accessories/socks",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/socks-tights/cat/?cid=7657"
+      },
+      {
+        "slug": "hair-accessories",
+        "label": "Hair Accessories",
+        "href": "/accessories/hair-accessories",
+        "count": 22,
+        "sourceURL": "https://www.asos.com/women/accessories/hair-accessories/cat/?cid=11412"
+      }
+    ]
+  }
+]

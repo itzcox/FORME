@@ -32,11 +32,11 @@ export function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} FORME.</span>
-        <span>United States · USD $</span>
+        <span>United States · Reference prices</span>
         <span>
           Editorial via Unsplash · Clothing references via{" "}
           <a
-            href="https://www.asos.com/women/"
+            href="https://www.asos.com/"
             target="_blank"
             rel="noreferrer"
           >

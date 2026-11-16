@@ -1322,10 +1322,79 @@ th {
 }
 
 /* Keep compact controls usable on touch screens. */
-.newsletter .email-row input { border: 0; padding: 12px 0; }
-.email-row button { display:flex; align-items:center; justify-content:center; gap:8px; padding:0 8px; }
-.quantity button { min-width:44px; min-height:44px; }
-.footer-top>div>a:not(.footer-mark) { min-height:44px; }
-@media(max-width:767px) { .wish,.icon-button { min-width:44px; min-height:44px; } }
-.newsletter > * { min-width:0; }
-@media(max-width:767px) { .newsletter { grid-template-columns:minmax(0,1fr); } }
+.newsletter .email-row input {
+  border: 0;
+  padding: 12px 0;
+}
+.email-row button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 8px;
+}
+.quantity button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.footer-top > div > a:not(.footer-mark) {
+  min-height: 44px;
+}
+@media (max-width: 767px) {
+  .wish,
+  .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+.newsletter > * {
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .newsletter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.category-directory {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 0 0 24px;
+}
+.category-directory > summary {
+  min-height: 48px;
+  display: list-item;
+  padding: 12px 0;
+  font-size: 13px;
+}
+.category-directory nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px 32px;
+  padding: 8px 0 24px;
+}
+.category-directory nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+.category-directory nav a[aria-current="page"] {
+  font-weight: 600;
+}
+.load-more {
+  text-align: center;
+  padding: 48px 0 0;
+}
+.load-more .button {
+  margin-top: 16px;
+  min-width: 220px;
+}
+@media (max-width: 767px) {
+  .category-directory nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 20px;
+  }
+}

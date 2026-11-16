@@ -9,11 +9,17 @@ export function Catalog({
   title,
   query = "",
   wishlist = false,
+  categories = [],
+  parent,
+  activeCategory,
 }: {
   items: Product[];
   title: string;
   query?: string;
   wishlist?: boolean;
+  categories?: { slug: string; label: string; href: string; count: number }[];
+  parent?: { label: string; href: string };
+  activeCategory?: string;
 }) {
   const [term, setTerm] = useState(query),
     [category, setCategory] = useState(""),
@@ -24,7 +30,12 @@ export function Catalog({
     [sort, setSort] = useState("new");
   const { saved } = useStore();
   const [hydrated, setHydrated] = useState(false);
+  const [limit, setLimit] = useState(44);
   useEffect(() => setHydrated(true), []);
+  useEffect(
+    () => setLimit(44),
+    [term, category, size, color, material, price, sort],
+  );
   let shown = items.filter(
     (p) =>
       (!wishlist || saved.includes(p.id)) &&
@@ -32,14 +43,24 @@ export function Catalog({
       (!size || p.sizes.includes(size)) &&
       (!color || p.colors.includes(color)) &&
       (!material || p.material === material) &&
-      (!price || p.price <= Number(price)) &&
+      (!price ||
+        ((p.currency || "USD") === "USD" && p.price <= Number(price))) &&
       `${p.name} ${p.category} ${p.department}`
         .toLowerCase()
         .includes(term.toLowerCase()),
   );
-  if (sort === "price-asc") shown = shown.toSorted((a, b) => a.price - b.price);
+  if (sort === "price-asc")
+    shown = shown.toSorted(
+      (a, b) =>
+        (a.currency || "USD").localeCompare(b.currency || "USD") ||
+        a.price - b.price,
+    );
   if (sort === "price-desc")
-    shown = shown.toSorted((a, b) => b.price - a.price);
+    shown = shown.toSorted(
+      (a, b) =>
+        (a.currency || "USD").localeCompare(b.currency || "USD") ||
+        b.price - a.price,
+    );
   if (sort === "name")
     shown = shown.toSorted((a, b) => a.name.localeCompare(b.name));
   const options = (key: "category" | "material" | "sizes" | "colors") => [
@@ -48,7 +69,13 @@ export function Catalog({
   return (
     <div className="page">
       <div className="breadcrumbs">
-        <Link href="/">Home</Link> / {title}
+        <Link href="/">Home</Link> /{" "}
+        {parent && (
+          <>
+            <Link href={parent.href}>{parent.label}</Link> /{" "}
+          </>
+        )}{" "}
+        {title}
       </div>
       <div className="catalog-head">
         <div>
@@ -59,6 +86,23 @@ export function Catalog({
           {shown.length} {shown.length === 1 ? "piece" : "pieces"}
         </span>
       </div>
+      {categories.length > 0 && (
+        <details className="category-directory">
+          <summary>Browse {categories.length} categories</summary>
+          <nav aria-label={`${parent?.label || title} categories`}>
+            {categories.map((c) => (
+              <Link
+                key={c.slug}
+                href={c.href}
+                aria-current={activeCategory === c.slug ? "page" : undefined}
+              >
+                <span>{c.label}</span>
+                <span className="muted">{c.count}</span>
+              </Link>
+            ))}
+          </nav>
+        </details>
+      )}
       <form className="search-form" onSubmit={(e) => e.preventDefault()}>
         <label htmlFor="catalog-search" className="sr-only">
           Search pieces
@@ -118,17 +162,32 @@ export function Catalog({
           onChange={(e) => setSort(e.target.value)}
         >
           <option value="new">Newest first</option>
-          <option value="price-asc">Price: low to high</option>
-          <option value="price-desc">Price: high to low</option>
+          <option value="price-asc">Price: low to high · by currency</option>
+          <option value="price-desc">Price: high to low · by currency</option>
           <option value="name">Name</option>
         </select>
       </div>
       {shown.length ? (
-        <div className="product-grid">
-          {shown.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
+        <>
+          <div className="product-grid">
+            {shown.slice(0, limit).map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+          {shown.length > limit && (
+            <div className="load-more">
+              <p className="small muted" role="status">
+                Showing {Math.min(limit, shown.length)} of {shown.length} pieces
+              </p>
+              <button
+                className="button secondary"
+                onClick={() => setLimit((n) => n + 44)}
+              >
+                Load more pieces
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <div className="empty">
           <h2>
