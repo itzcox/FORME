@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+coverage/
+test-results/
+playwright-report/
+.taste-skill/chrome*/
+*.tsbuildinfo
+generated/
+shots/
+.taste-skill/

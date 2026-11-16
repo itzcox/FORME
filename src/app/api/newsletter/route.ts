@@ -1,0 +1,29 @@
+import { z } from "zod";
+import { database } from "@/lib/db";
+import { sameOrigin } from "@/lib/security";
+export async function POST(req: Request) {
+  if (!(await sameOrigin()))
+    return Response.json({ message: "Request not allowed" }, { status: 403 });
+  if (!process.env.DATABASE_URL)
+    return Response.json(
+      { message: "Subscriptions are not open yet. Please check back." },
+      { status: 503 },
+    );
+  const data = z
+    .object({ email: z.email().max(254), consent: z.literal(true) })
+    .safeParse(await req.json().catch(() => null));
+  if (!data.success)
+    return Response.json(
+      { message: "Enter a valid email and agree to receive emails." },
+      { status: 400 },
+    );
+  await database().newsletterSubscription.upsert({
+    where: { email: data.data.email.toLowerCase() },
+    create: { email: data.data.email.toLowerCase() },
+    update: { consentAt: new Date(), unsubscribedAt: null },
+  });
+  return Response.json({
+    message:
+      "Your subscription has been saved. Every email will include an unsubscribe link.",
+  });
+}

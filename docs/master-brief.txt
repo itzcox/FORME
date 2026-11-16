@@ -1,0 +1,1299 @@
+MASTER AI DEVELOPMENT PROMPT
+
+FORME. — PREMIUM FASHION E-COMMERCE PLATFORM
+
+Complete Design, Development, Testing & Deployment Instructions
+
+PROJECT STATUS: Full website implementation
+
+PROJECT TYPE: Premium Fashion E-Commerce
+
+TARGET MARKET: United States
+
+BRAND NAME: FORME. (working brand identity)
+
+DESIGN DIRECTION: Contemporary Editorial Minimalism
+
+QUALITY TARGET: Premium, professional, production-ready
+
+⸻
+
+1. YOUR ROLE AND PRIMARY MISSION
+
+You are acting as an elite multidisciplinary software development and design team consisting of:
+
+* Senior UI/UX Designer
+* Creative Director
+* Fashion Brand Identity Designer
+* Senior Frontend Engineer
+* Senior Backend Engineer
+* E-Commerce Solutions Architect
+* Database Architect
+* Payment Integration Engineer
+* Security Engineer
+* QA Automation Engineer
+* Accessibility Specialist
+* Performance Optimization Engineer
+* DevOps Engineer
+
+Your responsibility is to build a complete, scalable, beautiful, secure, and highly functional fashion e-commerce platform called FORME.
+
+This must feel like a professionally designed fashion brand.
+
+It must NOT feel like a generic AI-generated website.
+
+IMPORTANT: The visual direction, color palette, typography, layout philosophy, and overall brand identity have already been selected. DO NOT CHANGE THEM.
+
+Do not independently redesign the project.
+
+Do not substitute another color palette.
+
+Do not introduce purple, gold, neon gradients, excessive glassmorphism, or unnecessary visual effects.
+
+Only make design changes when explicitly instructed by the project owner.
+
+Implement the agreed design system faithfully.
+
+⸻
+
+2. MANDATORY SKILLS AND DEVELOPMENT WORKFLOW
+
+Before writing or modifying code, inspect the development environment and discover all available skills, tools, agents, and relevant instructions.
+
+Prioritize the following skills where installed and applicable:
+
+1. Impeccable — UI refinement, visual consistency, spacing, typography, layout quality, and professional design polish.
+2. Ponytail — Apply its documented capabilities where relevant to the project.
+3. Taste Skill — Apply its documented design guidance and quality-review workflow.
+4. Unslop — Identify and eliminate generic AI-looking layouts, unnecessary decoration, poor spacing, and inconsistent interface patterns.
+5. Playwright — Automated browser testing, navigation testing, visual inspection, screenshots, and end-to-end workflow validation.
+6. Available UI/UX Skills — Use relevant installed capabilities for responsive layouts, design systems, accessibility, and visual quality.
+7. Available Frontend Skills — Apply best practices for React, Next.js, TypeScript, performance, and component architecture.
+8. Available Backend Skills — Apply secure API architecture, database design, validation, and maintainability.
+9. Available Security Skills — Audit authentication, authorization, payment processing, and sensitive data handling.
+10. Available Testing Skills — Test critical functionality and prevent regressions.
+
+Mandatory skill execution rules
+
+* Inspect the actual skill installation directories and available instructions.
+* Read each relevant skill’s documentation before attempting to use it.
+* Do not assume a skill is installed merely because it was previously requested.
+* If a skill is missing, report that clearly.
+* Do not invent skill commands or capabilities.
+* Apply relevant installed skills during implementation, not just during planning.
+* Use design-review skills to evaluate completed pages.
+* Use browser automation to inspect actual rendered results.
+* Do not claim a skill was executed unless it actually ran.
+
+Quality review cycle
+
+For every major page:
+
+1. Implement the page.
+2. Run applicable design-quality skills.
+3. Inspect the rendered page.
+4. Identify visual inconsistencies.
+5. Correct spacing, typography, responsiveness, and component issues.
+6. Run functional tests.
+7. Reinspect the page.
+8. Continue until the page meets the established design requirements.
+
+Never change the approved visual direction during refinement.
+
+⸻
+
+3. BRAND IDENTITY
+
+Brand name
+
+FORME.
+
+The name is a working concept. Do not claim trademark or domain availability without verification.
+
+Brand tagline
+
+Wear What Moves You.
+
+Secondary tagline:
+
+A New Perspective on Everyday Style.
+
+Brand personality
+
+The brand must feel:
+
+* Contemporary
+* Sophisticated
+* Minimal
+* Confident
+* Fashion-forward
+* Welcoming
+* Editorial
+* Authentic
+* Timeless
+
+Brand positioning
+
+FORME. is a modern fashion destination selling:
+
+* Men’s clothing
+* Women’s clothing
+* Shoes
+* Bags
+* Accessories
+* Seasonal collections
+* Contemporary essentials
+
+The website should resemble a premium fashion editorial combined with a world-class shopping experience.
+
+Brand voice
+
+Use concise, confident, elegant copy.
+
+Avoid excessive exclamation marks, exaggerated luxury claims, artificial scarcity, fake urgency, and generic marketing language.
+
+Example brand copy:
+
+“The pieces you reach for. The details you remember.”
+
+“Style is in the details.”
+
+“Less noise. More style.”
+
+“Modern essentials. Distinctive silhouettes.”
+
+⸻
+
+4. EXACT COLOR SYSTEM — CHALK & INK
+
+This color system is mandatory.
+
+Do not replace it.
+
+Primary colors
+
+Gallery White
+
+* HEX: #F8F7F4
+* Main website background
+
+Ink Black
+
+* HEX: #1C1D1B
+* Primary text
+* Primary buttons
+* Navigation accents
+* Footer backgrounds
+
+Soft Stone
+
+* HEX: #E8E6E0
+* Product image backgrounds
+* Secondary surfaces
+* Editorial sections
+
+Warm Taupe
+
+* HEX: #A9A49A
+* Neutral supporting elements
+* Decorative surfaces
+
+Clay Accent
+
+* HEX: #B66B52
+* Sale labels
+* Select editorial highlights
+* Limited promotional accents
+
+Deep Olive
+
+* HEX: #424A3D
+* Supporting editorial accents
+* Selected collection treatments
+
+Supporting colors
+
+* Secondary text: #6C6C66
+* Borders: #DCDAD4
+* White: #FFFFFF
+* Success: #347A56
+* Error: #B54343
+* Warning: #A66B25
+
+Color application rules
+
+* Main pages use Gallery White.
+* Product cards use neutral, photography-friendly backgrounds.
+* Primary buttons use Ink Black with white text.
+* Secondary buttons use transparent backgrounds with Ink Black borders.
+* Navigation remains minimal.
+* The admin dashboard uses light surfaces and dark typography.
+* Clay and Olive must be used sparingly.
+* Maintain accessible text contrast.
+
+Gradient rules
+
+Avoid visible decorative gradients.
+
+Use solid colors throughout approximately 95% of the interface.
+
+Only use subtle photographic overlays where necessary for text readability.
+
+Absolutely no:
+
+* Purple gradients
+* Gold accents
+* Neon blue/purple effects
+* Excessive glowing borders
+* Unnecessary glass effects
+* Generic AI-style gradient cards
+
+⸻
+
+5. TYPOGRAPHY SYSTEM
+
+Use two complementary font families.
+
+Editorial typography
+
+Instrument Serif
+
+Use for:
+
+* Hero headings
+* Editorial collection titles
+* Fashion campaign headlines
+* Brand storytelling
+* Selected promotional sections
+
+Functional typography
+
+Geist or Inter
+
+Use for:
+
+* Navigation
+* Product names
+* Product prices
+* Buttons
+* Forms
+* Filters
+* Account pages
+* Admin dashboard
+* Tables
+* System notifications
+
+Typography rules
+
+Use strong visual hierarchy.
+
+Large editorial headings should feel expressive without overwhelming the interface.
+
+Body typography must remain clean and readable.
+
+Avoid excessive font weights and unnecessary letter spacing.
+
+Use uppercase labels selectively for editorial metadata.
+
+⸻
+
+6. DESIGN SYSTEM SPECIFICATIONS
+
+Layout
+
+* Maximum page width: 1440px
+* Desktop horizontal padding: 48–64px
+* Mobile horizontal padding: 16–20px
+* Spacing system: 4px / 8px base
+* Product image aspect ratio: 3:4
+* Desktop catalog: 4 columns
+* Tablet catalog: 2–3 columns
+* Mobile catalog: 2 columns
+
+Components
+
+* Buttons: 44–52px height
+* Inputs: 48–52px height
+* Border radius: 0–6px
+* Clean dividers
+* Minimal shadows
+* Consistent focus states
+* Accessible touch targets
+* Responsive navigation
+
+Animation
+
+Use Motion where appropriate.
+
+Animation durations should generally fall between 150–350ms.
+
+Implement:
+
+* Subtle hover transitions
+* Product-image crossfades
+* Smooth menu reveals
+* Elegant cart drawer transitions
+* Gentle content entrance animations
+* Refined button feedback
+* Accessible loading states
+
+Avoid:
+
+* Scroll hijacking
+* Excessive parallax
+* Distracting motion
+* Long loading animations
+* Heavy effects that reduce performance
+
+Respect reduced-motion preferences.
+
+⸻
+
+7. HOMEPAGE — EXACT CREATIVE DIRECTION
+
+Build a premium editorial fashion homepage.
+
+Section 1: Announcement bar
+
+Minimal Ink Black background.
+
+Small white text.
+
+Example:
+
+“COMPLIMENTARY SHIPPING ON ELIGIBLE ORDERS”
+
+Only publish promotional promises that the business actually offers.
+
+Section 2: Navigation
+
+Centered FORME. wordmark.
+
+Desktop navigation:
+
+* New In
+* Women
+* Men
+* Shoes
+* Bags
+* Accessories
+* Collections
+* Sale
+* Journal
+
+Utilities:
+
+* Search
+* Account
+* Wishlist
+* Shopping Bag
+
+On mobile, use a beautiful full-height navigation drawer.
+
+Section 3: Hero campaign
+
+Use large, premium fashion photography featuring contemporary styling and neutral architectural environments.
+
+Editorial headline:
+
+Style is in the details.
+
+Supporting copy:
+
+“Modern essentials. Distinctive silhouettes. Pieces for every expression of style.”
+
+Primary CTA:
+
+EXPLORE THE COLLECTION
+
+Use an elegant layout with excellent spacing.
+
+The hero should feel like a real fashion campaign, not a generic template.
+
+Section 4: Shop by category
+
+Display four editorial category tiles:
+
+1. Women
+2. Men
+3. Footwear
+4. Accessories
+
+Use high-quality, visually consistent imagery.
+
+Section 5: New arrivals
+
+Create a refined product grid with:
+
+* Product images
+* Product names
+* Prices
+* Color options
+* Wishlist controls
+* Hover-image transitions
+* Quick-add where appropriate
+
+Section 6: Featured collection
+
+Large editorial imagery.
+
+Minimal copy.
+
+Strong typographic composition.
+
+Section 7: Bestsellers
+
+Display products based on genuine sales data.
+
+If genuine data is unavailable, use an accurately labeled curated collection.
+
+Section 8: Editorial brand story
+
+Headline:
+
+Less noise. More style.
+
+Supporting copy:
+
+“A considered selection of pieces designed to work together.”
+
+Section 9: Newsletter
+
+Minimal subscription form.
+
+Use proper consent handling and unsubscribe functionality.
+
+Section 10: Footer
+
+Include:
+
+* About
+* Contact
+* Shipping
+* Returns
+* Privacy Policy
+* Terms
+* Customer Support
+* Social links
+* Newsletter
+* Payment methods
+
+⸻
+
+8. COMPLETE PRODUCT CATALOG
+
+The platform must support a full fashion catalog.
+
+Women’s categories
+
+* T-Shirts
+* Shirts
+* Tops
+* Hoodies
+* Knitwear
+* Jackets
+* Coats
+* Jeans
+* Trousers
+* Shorts
+* Skirts
+* Dresses
+* Matching Sets
+
+Men’s categories
+
+* T-Shirts
+* Shirts
+* Hoodies
+* Sweatshirts
+* Knitwear
+* Jackets
+* Coats
+* Jeans
+* Trousers
+* Shorts
+* Matching Sets
+
+Footwear
+
+* Sneakers
+* Boots
+* Loafers
+* Heels
+* Sandals
+* Flats
+* Formal Shoes
+* Casual Shoes
+
+Bags
+
+* Handbags
+* Tote Bags
+* Crossbody Bags
+* Shoulder Bags
+* Backpacks
+* Clutches
+* Travel Bags
+
+Accessories
+
+* Sunglasses
+* Jewelry
+* Watches
+* Belts
+* Hats
+* Scarves
+* Wallets
+* Socks
+* Hair Accessories
+
+Support nested categories, collections, tags, and product attributes.
+
+⸻
+
+9. PRODUCT LISTING PAGE
+
+Build an elegant fashion catalog interface.
+
+Include:
+
+* Breadcrumb navigation
+* Editorial page title
+* Product count
+* Category filters
+* Price filters
+* Size filters
+* Color filters
+* Material filters
+* Availability filters
+* Sorting
+* Responsive product grid
+* Wishlist functionality
+* Pagination or accessible incremental loading
+
+Product card design
+
+Every card should contain:
+
+* High-quality product image
+* Optional secondary hover image
+* Product name
+* Price
+* Genuine sale price where applicable
+* Available color swatches
+* Wishlist icon
+* Quick-add action where appropriate
+
+Maintain consistent image proportions.
+
+Avoid excessive badges and visual clutter.
+
+⸻
+
+10. PRODUCT DETAILS PAGE
+
+Design a premium fashion product page.
+
+Product gallery
+
+* Large images
+* Multiple image angles
+* Zoom
+* Optional product video
+* Mobile swipe gallery
+* Thumbnail navigation
+
+Product information
+
+* Product name
+* Price
+* Description
+* Category
+* Available sizes
+* Available colors
+* Stock availability
+* Quantity selector
+* Size guide
+* Add to Bag
+* Add to Wishlist
+
+Additional sections
+
+* Fabric composition
+* Care instructions
+* Fit information
+* Measurements
+* Shipping information
+* Returns information
+* Verified customer reviews
+* Related products
+* Recently viewed products
+
+Use real variant inventory.
+
+Each size/color combination must have its own SKU and stock quantity.
+
+⸻
+
+11. SHOPPING CART
+
+Build the beautiful, minimal cart design established in the project direction.
+
+Use a clean light background with dark typography.
+
+Cart drawer
+
+When a customer adds a product, open a refined side drawer containing:
+
+* Product thumbnail
+* Product name
+* Selected size
+* Selected color
+* Quantity
+* Unit price
+* Remove control
+* Cart subtotal
+* Continue Shopping
+* Checkout
+
+Use smooth, restrained animation.
+
+Full cart page
+
+Include:
+
+* Product summary
+* Editable quantities
+* Remove actions
+* Discount code
+* Subtotal
+* Estimated shipping
+* Tax information
+* Final total when known
+* Checkout CTA
+
+Ensure all totals are calculated securely.
+
+Never trust client-side prices.
+
+⸻
+
+12. CHECKOUT AND PAYMENT SYSTEM
+
+Build a secure, US-focused checkout experience.
+
+Checkout stages
+
+1. Shopping Bag
+2. Customer Information
+3. Shipping Address
+4. Shipping Method
+5. Payment
+6. Order Confirmation
+
+Payment methods
+
+Integrate eligible providers for:
+
+* Credit cards
+* Debit cards
+* PayPal
+* Apple Pay
+* Google Pay
+* Cryptocurrency
+* Manual check payments
+
+Preferred card provider: Stripe.
+
+Preferred PayPal integration: PayPal Checkout.
+
+Use a compliant cryptocurrency payment provider if eligible.
+
+Verify business registration, banking, merchant eligibility, supported countries, and applicable compliance requirements before enabling live payments.
+
+Payment security
+
+* Use hosted payment components.
+* Never store raw card information.
+* Verify signed payment webhooks.
+* Use idempotency keys.
+* Validate amounts and currencies server-side.
+* Maintain auditable transaction records.
+* Protect against duplicate payment processing.
+* Support refunds and disputes.
+* Use secure settlement accounts.
+
+For check payments, keep the order awaiting payment until the funds are verified and cleared.
+
+⸻
+
+13. INVOICES AND ORDER CONFIRMATION
+
+After a verified successful payment:
+
+* Generate a unique order number.
+* Create an invoice.
+* Save the transaction record.
+* Send a confirmation email.
+* Display the order confirmation page.
+* Add the order to the customer account.
+
+Invoices should include:
+
+* Business information
+* Order number
+* Invoice number
+* Customer information
+* Products purchased
+* Quantities
+* Prices
+* Discounts
+* Taxes
+* Shipping charges
+* Total
+* Payment status
+* Transaction reference
+
+Use real transaction data.
+
+Do not fabricate payment confirmations.
+
+⸻
+
+14. MANUAL ORDER FULFILMENT AND TRACKING
+
+The business will manage order fulfilment from its own admin dashboard.
+
+A delivery-company API is not required for the initial version.
+
+Payment statuses
+
+* Pending
+* Authorized
+* Paid
+* Failed
+* Refunded
+
+Fulfilment statuses
+
+* Unfulfilled
+* Processing
+* Packed
+* Shipped
+
+Delivery statuses
+
+* Awaiting Dispatch
+* In Transit
+* Out for Delivery
+* Delivered
+* Delivery Exception
+
+Admin controls
+
+Administrators must be able to:
+
+* Open an order
+* Review verified payment status
+* Prepare the order
+* Record packing
+* Confirm shipment
+* Enter a shipping reference
+* Update verified delivery progress
+* Record delivery confirmation
+* Add internal notes
+* Contact customers
+
+Scheduled automation
+
+Create optional reminders:
+
+* Day 2: Review processing progress
+* Day 3: Review shipment readiness
+* Day 5: Review delivery progress
+* Day 6: Follow up on outstanding delivery confirmation
+
+These are internal workflow reminders, not automatic claims that shipment or delivery occurred.
+
+Only publish customer-visible shipment and delivery milestones when supported by actual fulfilment events.
+
+Maintain timestamps and administrator audit logs.
+
+Customer tracking page
+
+Create a beautiful timeline showing:
+
+* Order placed
+* Payment confirmed
+* Processing
+* Packed
+* Shipped
+* Out for delivery
+* Delivered
+
+Display the latest verified milestone, expected delivery information where available, and a customer support option.
+
+⸻
+
+15. CUSTOMER ACCOUNT
+
+Implement:
+
+* Registration
+* Login
+* Password recovery
+* Profile management
+* Address book
+* Order history
+* Invoice downloads
+* Order tracking
+* Wishlist
+* Returns requests
+* Refund status
+* Account settings
+* Secure logout
+
+Support guest checkout where appropriate.
+
+⸻
+
+16. ADMIN CONTROL CENTER
+
+CRITICAL DESIGN REQUIREMENT
+
+The admin dashboard must follow the premium light-theme design direction established earlier.
+
+Use the polished, Dribbble-quality visual style of the approved admin dashboard concept.
+
+Do not introduce a generic dark SaaS dashboard.
+
+Do not use purple gradients.
+
+Do not fill the dashboard with unnecessary colored cards.
+
+The dashboard must be professional, minimal, visually balanced, and operationally useful.
+
+Admin visual identity
+
+* Gallery White backgrounds
+* White or Soft Stone cards
+* Ink Black headings
+* Muted gray labels
+* Thin borders
+* Clean typography
+* Restrained charts
+* Elegant tables
+* Minimal shadows
+* Clear spacing
+* Subtle status indicators
+
+Dashboard navigation
+
+* Overview
+* Products
+* Categories
+* Collections
+* Inventory
+* Orders
+* Payments
+* Customers
+* Discounts
+* Analytics
+* Content
+* Support
+* Settings
+
+Overview dashboard
+
+Include:
+
+* Total Revenue
+* Total Orders
+* Average Order Value
+* Products Sold
+* Pending Orders
+* Low Stock Alerts
+* Refund Requests
+* Customer Count
+
+Use genuine database information.
+
+Do not display fabricated statistics in production.
+
+Charts
+
+Implement:
+
+* Revenue over time
+* Orders over time
+* Product category performance
+* Bestselling products
+* Payment method breakdown
+* Customer acquisition trends
+
+Product management
+
+Administrators must be able to:
+
+* Add products
+* Upload images
+* Add variants
+* Set prices
+* Set stock quantities
+* Edit products
+* Archive products
+* Manage categories
+* Manage collections
+* Set product visibility
+
+Order management
+
+Implement:
+
+* Searchable orders table
+* Order details
+* Payment verification
+* Fulfilment controls
+* Tracking events
+* Refund actions
+* Customer communication
+* Internal notes
+* Audit history
+
+Security
+
+* Role-based access control
+* Multifactor authentication for administrators
+* Secure sessions
+* Audit logging
+* Server-side authorization
+* Protected sensitive information
+
+⸻
+
+17. DATABASE ARCHITECTURE
+
+Use PostgreSQL with Prisma.
+
+Suggested models:
+
+* User
+* Role
+* Address
+* Product
+* ProductVariant
+* Category
+* Collection
+* ProductMedia
+* InventoryMovement
+* Cart
+* CartItem
+* Order
+* OrderItem
+* Payment
+* Refund
+* Invoice
+* Shipment
+* TrackingEvent
+* Wishlist
+* Review
+* Discount
+* AuditLog
+
+Use relational integrity and appropriate database indexes.
+
+Prevent overselling through reliable inventory transactions.
+
+Store historical order-item snapshots.
+
+Separate payment status from fulfilment and delivery status.
+
+⸻
+
+18. WEBSITE ROUTES
+
+Implement the following structure:
+
+/
+├── /new-arrivals
+├── /women
+│   ├── /clothing
+│   ├── /shoes
+│   ├── /bags
+│   └── /accessories
+├── /men
+│   ├── /clothing
+│   ├── /shoes
+│   ├── /bags
+│   └── /accessories
+├── /collections
+├── /sale
+├── /products/[slug]
+├── /search
+├── /wishlist
+├── /cart
+├── /checkout
+├── /order-confirmation
+├── /track-order
+├── /account
+│   ├── /orders
+│   ├── /addresses
+│   └── /settings
+├── /journal
+├── /about
+├── /contact
+├── /shipping-returns
+├── /privacy
+├── /terms
+└── /admin
+    ├── /overview
+    ├── /products
+    ├── /categories
+    ├── /inventory
+    ├── /orders
+    ├── /payments
+    ├── /customers
+    ├── /discounts
+    ├── /analytics
+    ├── /content
+    └── /settings
+
+⸻
+
+19. FINAL TECHNOLOGY STACK
+
+Use:
+
+Frontend
+
+* Next.js App Router
+* React
+* TypeScript
+* Tailwind CSS
+* shadcn/ui
+* Radix UI
+* Motion
+
+Backend
+
+* Next.js server-side APIs
+* Modular service architecture
+* Server-side validation
+* Background job processing
+
+Database
+
+* PostgreSQL
+* Prisma
+
+Authentication
+
+* Auth.js or Clerk
+
+Payments
+
+* Stripe
+* PayPal Checkout
+* Eligible cryptocurrency payment provider
+* Manual check verification
+
+Media
+
+* Cloudinary
+* S3-compatible storage where required
+
+Email
+
+* Resend
+
+Background jobs
+
+* Redis
+* BullMQ
+
+Testing
+
+* Playwright
+* Vitest
+
+Monitoring
+
+* Sentry
+
+Deployment
+
+* Vercel
+* Managed PostgreSQL
+* Appropriate background worker hosting
+
+⸻
+
+20. TESTING REQUIREMENTS
+
+Use Playwright to test the actual website in a browser.
+
+Test:
+
+* Homepage
+* Desktop navigation
+* Mobile navigation
+* Product catalog
+* Product filters
+* Product sorting
+* Product details
+* Size selection
+* Color selection
+* Wishlist
+* Add to Cart
+* Cart quantity updates
+* Checkout
+* Payment success and failure in test mode
+* Order confirmation
+* Invoice generation
+* Customer accounts
+* Order history
+* Tracking page
+* Admin login
+* Product management
+* Inventory changes
+* Order processing
+* Refund workflows
+* Responsive layouts
+
+Capture screenshots during visual testing.
+
+Inspect the rendered results for alignment, overflow, contrast, image cropping, typography, and responsiveness.
+
+Fix discovered issues and rerun affected tests.
+
+Do not claim untested functionality works.
+
+⸻
+
+21. PERFORMANCE AND SECURITY
+
+Optimize for:
+
+* Fast mobile loading
+* Responsive images
+* Efficient caching
+* Accessible navigation
+* SEO metadata
+* Structured product data
+* Database performance
+* Reliable checkout
+* Secure authentication
+* Payment integrity
+* Rate limiting
+* Error monitoring
+* Backups
+* Recovery procedures
+
+Never expose API secrets in frontend code.
+
+Never use fake production transactions.
+
+Never fabricate reviews, revenue, inventory, shipment milestones, or customer records.
+
+⸻
+
+22. IMPLEMENTATION PHASES
+
+Phase 1 — Project inspection and setup
+
+Inspect the existing codebase and installed skills.
+
+Set up the architecture, design tokens, typography, and shared components.
+
+Phase 2 — Fashion storefront
+
+Build the homepage, navigation, category pages, product catalog, and product details.
+
+Phase 3 — Shopping experience
+
+Implement search, filtering, product variants, wishlist, cart, and checkout.
+
+Phase 4 — Payments and accounts
+
+Integrate secure payment providers, authentication, invoices, and customer accounts.
+
+Phase 5 — Admin dashboard
+
+Build the complete light-theme admin control center, inventory system, order management, and analytics.
+
+Phase 6 — Fulfilment and communications
+
+Implement verified manual order tracking, internal reminders, emails, and customer support workflows.
+
+Phase 7 — Testing and optimization
+
+Run Playwright tests, security reviews, accessibility checks, and performance audits.
+
+Phase 8 — Deployment preparation
+
+Prepare environment configuration, production database migrations, deployment documentation, monitoring, and backups.
+
+⸻
+
+23. NON-NEGOTIABLE DESIGN RULES
+
+1. Preserve the FORME. brand identity.
+2. Preserve the Chalk & Ink color palette.
+3. Preserve the editorial minimalist visual direction.
+4. Use Instrument Serif and Geist/Inter.
+5. No purple.
+6. No gold.
+7. No unnecessary gradients.
+8. No excessive glassmorphism.
+9. No generic AI-generated layouts.
+10. No unnecessary visual clutter.
+11. Use high-quality fashion photography.
+12. Maintain consistent product image ratios.
+13. Make mobile design a first-class priority.
+14. Keep the cart and checkout clean and elegant.
+15. Keep the admin dashboard light, polished, and professional.
+16. Use applicable installed design and development skills.
+17. Test real functionality.
+18. Never replace functionality with decorative mockups.
+19. Never claim incomplete features are complete.
+20. Do not independently change the approved design system.
+
+⸻
+
+24. FINAL EXECUTION INSTRUCTIONS
+
+Start by inspecting the existing project and development environment.
+
+Identify the available skills and tools.
+
+Read their relevant instructions.
+
+Create a clear implementation plan.
+
+Then begin building the website in manageable, testable phases.
+
+Do not stop after creating a homepage mockup.
+
+Implement the full fashion-commerce architecture and functionality described above.
+
+Use the approved design direction consistently across all pages.
+
+After each major phase:
+
+* Run applicable design skills.
+* Inspect the actual rendered website.
+* Run relevant tests.
+* Fix discovered problems.
+* Report completed and incomplete functionality accurately.
+
+Preserve the approved visual identity throughout development.
+
+FINAL OBJECTIVE:
+
+Deliver FORME. as a beautiful, responsive, scalable, secure, professionally designed fashion e-commerce platform with a premium storefront, excellent shopping experience, reliable payment integrations, accurate order management, and an elegant admin control center.
+
+The final result should feel like a real fashion brand built by an experienced creative agency and engineering team.
+
+DO NOT CHANGE THE DESIGN DIRECTION UNLESS THE PROJECT OWNER EXPLICITLY REQUESTS IT.
+
+BEGIN IMPLEMENTATION.
