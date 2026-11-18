@@ -7,6 +7,12 @@ const mocks = vi.hoisted(() => ({
   constructEvent: vi.fn(),
   database: vi.fn(),
   tx: {
+    $queryRaw: vi.fn(),
+    shippingMethod: { findFirst: vi.fn() },
+    paymentRecord: { upsert: vi.fn() },
+    storeSetting: { findUnique: vi.fn() },
+    outbox: { upsert: vi.fn() },
+    reminder: { createMany: vi.fn() },
     productVariant: {
       findUnique: vi.fn(),
       updateMany: vi.fn(),
@@ -15,6 +21,7 @@ const mocks = vi.hoisted(() => ({
     order: {
       create: vi.fn(),
       findUnique: vi.fn(),
+      findUniqueOrThrow: vi.fn(),
       updateMany: vi.fn(),
       update: vi.fn(),
     },
@@ -44,15 +51,20 @@ import { POST as unsubscribe } from "@/app/api/newsletter/unsubscribe/route";
 const request = (body: unknown) =>
   new Request("http://127.0.0.1:3000/api/test", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "idempotency-key":"d61b62dc-4036-4ac9-932d-24b2d23d4518", "x-checkout-token":"5e5cc647-174a-4e23-8724-ef66d7f8135e" },
     body: JSON.stringify(body),
   });
+const checkoutRequest = (body: Record<string,unknown>) => request({shippingMethodId:"shipping-test",...body});
 const line = { productId: "p1", size: "M", color: "Ink", quantity: 2 };
 const order = {
   id: "o1",
+  createdAt: new Date("2026-11-18T00:00:00Z"),
   paymentStatus: "PENDING",
   currency: "usd",
   subtotal: 10000,
+  reservationStatus: "HELD",
+  discountAmount: 0,
+  shippingAmount: 0,
   sessionId: "cs_test_audit",
   items: [
     {
@@ -80,7 +92,10 @@ beforeEach(() => {
     ...mocks.tx,
     $transaction: async (fn: (tx: typeof mocks.tx) => unknown) => fn(mocks.tx),
   });
-  mocks.tx.order.findUnique.mockResolvedValue({ ...order });
+  mocks.tx.order.findUnique.mockImplementation(async ({where})=>where.requestKey?null:{...order});
+  mocks.tx.order.findUniqueOrThrow.mockResolvedValue({...order});
+  mocks.tx.$queryRaw.mockResolvedValue([{count:1}]);
+  mocks.tx.shippingMethod.findFirst.mockResolvedValue({id:'shipping-test',active:true,country:'US',name:'Test delivery',amount:0,minDays:2,maxDays:5});
   mocks.tx.order.updateMany.mockResolvedValue({ count: 1 });
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
@@ -91,16 +106,16 @@ afterEach(() => {
 describe("checkout handler with mocked services (not database or payment integration tests)", () => {
   it("rejects foreign origins before calling services", async () => {
     mocks.sameOrigin.mockResolvedValue(false);
-    expect((await checkout(request({ items: [line] }))).status).toBe(403);
+    expect((await checkout(checkoutRequest({ items: [line] }))).status).toBe(403);
     expect(mocks.database).not.toHaveBeenCalled();
   });
   it("fails closed when commerce is disabled", async () => {
     vi.stubEnv("COMMERCE_ENABLED", "false");
-    expect((await checkout(request({ items: [line] }))).status).toBe(503);
+    expect((await checkout(checkoutRequest({ items: [line] }))).status).toBe(503);
     expect(mocks.createSession).not.toHaveBeenCalled();
   });
   it("rejects customer supplied prices", async () => {
-    expect((await checkout(request({ items: [line], price: 1 }))).status).toBe(
+    expect((await checkout(checkoutRequest({ items: [line], price: 1 }))).status).toBe(
       400,
     );
   });
@@ -108,7 +123,7 @@ describe("checkout handler with mocked services (not database or payment integra
     expect(
       (
         await checkout(
-          request({ items: [{ ...line, quantity: 8 }, line, line] }),
+          checkoutRequest({ items: [{ ...line, quantity: 8 }, line, line] }),
         )
       ).status,
     ).toBe(409);
@@ -120,22 +135,22 @@ describe("checkout handler with mocked services (not database or payment integra
       sku: "SKU",
       size: "M",
       color: "Ink",
-      product: { published: true, price: 5000, name: "Test piece" },
+      product: { published: true, mediaVerified:true, price: 15000, name: "Test piece" },
     });
     mocks.tx.productVariant.updateMany.mockResolvedValue({ count: 1 });
-    mocks.tx.order.create.mockResolvedValue(order);
+    mocks.tx.order.create.mockResolvedValue({...order,sessionId:null});
     mocks.createSession.mockResolvedValue({
       id: "cs_test_audit",
       url: "https://checkout.stripe.com/test",
     });
-    expect((await checkout(request({ items: [line] }))).status).toBe(200);
+    expect((await checkout(checkoutRequest({ items: [line] }))).status).toBe(200);
     expect(mocks.tx.productVariant.updateMany).toHaveBeenCalledWith({
       where: { id: "v1", stock: { gte: 2 } },
       data: { stock: { decrement: 2 } },
     });
     expect(
       mocks.createSession.mock.calls[0][0].line_items[0].price_data.unit_amount,
-    ).toBe(5000);
+    ).toBe(15000);
     expect(mocks.createSession.mock.calls[0][1].idempotencyKey).toBe(
       "checkout-o1",
     );
@@ -143,10 +158,10 @@ describe("checkout handler with mocked services (not database or payment integra
   it("does not start payment when stock is insufficient", async () => {
     mocks.tx.productVariant.findUnique.mockResolvedValue({
       id: "v1",
-      product: { published: true, price: 5000 },
+      product: { published: true, mediaVerified:true, price: 15000 },
     });
     mocks.tx.productVariant.updateMany.mockResolvedValue({ count: 0 });
-    expect((await checkout(request({ items: [line] }))).status).toBe(409);
+    expect((await checkout(checkoutRequest({ items: [line] }))).status).toBe(409);
     expect(mocks.createSession).not.toHaveBeenCalled();
   });
 });
@@ -222,6 +237,9 @@ describe("Stripe webhook handler with mocked signature verifier and persistence"
           currency: "usd",
           amount_subtotal: 10000,
           amount_total: 10800,
+          total_details:{amount_discount:0,amount_shipping:0,amount_tax:800},
+          customer_details:{email:"test@example.invalid",address:{line1:"TEST ADDRESS"}},
+          collected_information:{shipping_details:{name:"TEST CUSTOMER",address:{line1:"TEST ADDRESS"}}},
           ...data,
         },
       },

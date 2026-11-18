@@ -1,3 +1,4 @@
+import userBags from "../data/user-bags.json";
 import { asosPreviewProducts } from "./asos-preview";
 export type Product = {
   id: string;
@@ -15,6 +16,9 @@ export type Product = {
   images: string[];
   description: string;
   preview?: boolean;
+  releaseAt?: string;
+  compareAtPrice?: number;
+  collectionId?: string;
   source?: {
     retailer: string;
     brand: string;
@@ -25,9 +29,7 @@ export type Product = {
     availability?: string;
   };
 };
-const image = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=85`;
-export const campaign = image("photo-1539109136881-3be0616acf4b");
-export const editorial = image("photo-1483985988355-763728e1935b");
-export const previewProducts: Product[] = asosPreviewProducts;
+export const campaign = '/media/editorial/campaign.jpg';
+export const editorial = '/media/editorial/editorial.jpg';
+export const previewProducts: Product[] = [...userBags, ...asosPreviewProducts];
 export { money } from "./format";

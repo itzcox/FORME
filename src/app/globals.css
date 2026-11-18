@@ -9,6 +9,17 @@
   --clay: #b66b52;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 560px;
+}
+.auth-page .cl-rootBox { width: min(100%, 420px); }
+.auth-page .cl-cardBox { width: 100%; }
+.account-navigation { display: flex; flex-wrap: wrap; gap: 24px; margin: 0 0 32px; }
+.account-profile { min-height: 420px; }
+.account-profile .cl-rootBox, .account-profile .cl-cardBox { width: 100%; max-width: 100%; }
 .photo-unavailable {
   display: grid;
   place-items: center;
@@ -1427,3 +1438,10 @@ th {
     gap: 4px 20px;
   }
 }
+.consent-panel { position: fixed; inset: auto 20px 20px; max-width: 760px; z-index: 90; background: var(--paper); color: var(--ink); border: 1px solid var(--border); padding: 20px; box-shadow: 0 8px 32px #1c1d1b18; }
+.consent-panel p { margin: 0 0 16px; max-width: 70ch; font-size: 14px; }
+.consent-panel > div, .activity-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.privacy-control { position: fixed; bottom: 12px; right: 20px; z-index: 20; background: var(--paper); padding: 8px 12px; font-size: 12px; }
+.activity-controls { margin: 20px 0; }
+.activity-controls .field { flex: 1; min-width: min(100%, 240px); margin: 0; }
+.activity-session { overflow-wrap: anywhere; max-width: 30ch; display: inline-block; }

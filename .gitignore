@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.next-paypal-test/
 out/
 .env*
 !.env.example
@@ -11,3 +12,5 @@ playwright-report/
 generated/
 shots/
 .taste-skill/
+.local/
+backups/

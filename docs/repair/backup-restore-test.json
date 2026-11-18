@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-18T17:37:59.756Z",
+  "source": "isolated local test database",
+  "target": "forme_backup_verify_95c736edc804",
+  "encrypted": true,
+  "checksumVerified": true,
+  "foreignKeysEnforced": true,
+  "tables": 28,
+  "rows": 482,
+  "passed": true,
+  "productionBackups": "not configured or verified"
+}

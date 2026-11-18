@@ -1,0 +1,170 @@
+{
+  "at": "2026-11-18T17:48:51.456Z",
+  "environment": "local production build, no public deployment",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/women",
+      "status": 200
+    },
+    {
+      "route": "/men",
+      "status": 200
+    },
+    {
+      "route": "/bags",
+      "status": 200
+    },
+    {
+      "route": "/shoes",
+      "status": 200
+    },
+    {
+      "route": "/accessories",
+      "status": 200
+    },
+    {
+      "route": "/collections",
+      "status": 200
+    },
+    {
+      "route": "/new-arrivals",
+      "status": 200
+    },
+    {
+      "route": "/sale",
+      "status": 200
+    },
+    {
+      "route": "/search",
+      "status": 200
+    },
+    {
+      "route": "/wishlist",
+      "status": 200
+    },
+    {
+      "route": "/cart",
+      "status": 200
+    },
+    {
+      "route": "/checkout",
+      "status": 200
+    },
+    {
+      "route": "/about",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "status": 200
+    },
+    {
+      "route": "/privacy",
+      "status": 200
+    },
+    {
+      "route": "/terms",
+      "status": 200
+    },
+    {
+      "route": "/shipping-returns",
+      "status": 200
+    },
+    {
+      "route": "/journal",
+      "status": 200
+    },
+    {
+      "route": "/track-order",
+      "status": 200
+    },
+    {
+      "route": "/account",
+      "status": 200
+    },
+    {
+      "route": "/admin/overview",
+      "status": 200
+    },
+    {
+      "route": "/admin/products",
+      "status": 200
+    },
+    {
+      "route": "/admin/categories",
+      "status": 200
+    },
+    {
+      "route": "/admin/collections",
+      "status": 200
+    },
+    {
+      "route": "/admin/inventory",
+      "status": 200
+    },
+    {
+      "route": "/admin/orders",
+      "status": 200
+    },
+    {
+      "route": "/admin/payments",
+      "status": 200
+    },
+    {
+      "route": "/admin/customers",
+      "status": 200
+    },
+    {
+      "route": "/admin/discounts",
+      "status": 200
+    },
+    {
+      "route": "/admin/analytics",
+      "status": 200
+    },
+    {
+      "route": "/admin/content",
+      "status": 200
+    },
+    {
+      "route": "/admin/support",
+      "status": 200
+    },
+    {
+      "route": "/admin/settings",
+      "status": 200
+    },
+    {
+      "device": "desktop",
+      "metrics": {
+        "domContentLoadedMs": 52,
+        "lcpMs": 96,
+        "scriptTransferBytes": 0,
+        "imageFailures": []
+      }
+    },
+    {
+      "device": "tablet",
+      "metrics": {
+        "domContentLoadedMs": 46,
+        "lcpMs": 84,
+        "scriptTransferBytes": 0,
+        "imageFailures": []
+      }
+    },
+    {
+      "device": "mobile",
+      "metrics": {
+        "domContentLoadedMs": 42,
+        "lcpMs": 84,
+        "scriptTransferBytes": 0,
+        "imageFailures": []
+      }
+    }
+  ],
+  "errors": []
+}

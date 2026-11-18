@@ -4,6 +4,8 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { StoreProvider } from "@/components/store";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { VisitorTracking } from "@/components/visitor-tracking";
+import {siteOrigin, siteIndexable} from '@/lib/production';
 import "./globals.css";
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const serif = Instrument_Serif({
@@ -15,18 +17,16 @@ export const metadata: Metadata = {
   title: { default: "FORME. — Wear What Moves You.", template: "%s | FORME." },
   description:
     "A new perspective on everyday style. Explore womenswear, menswear, footwear, bags and accessories.",
-  robots: process.env.DATABASE_URL
-    ? undefined
-    : { index: false, follow: false },
+  metadataBase:new URL(siteOrigin()),
+  openGraph:{siteName:'FORME.',type:'website',title:'FORME. — Wear What Moves You.',description:'A new perspective on everyday style.'},
+  robots: siteIndexable()?{index:true,follow:true}:{ index: false, follow: false },
   other: { "page-type": "product", "site-kind": "other" },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   const content = (
-    <html lang="en" data-type="product">
-      <body className={`${sans.variable} ${serif.variable}`}>
         <StoreProvider>
           <Header />
-          {!process.env.DATABASE_URL && (
+          {process.env.NODE_ENV!=='production' && process.env.COMMERCE_ENABLED !== 'true' && (
             <div className="preview-notice">
               Design preview · Illustrative collection, prices and photography ·
               Purchases are disabled
@@ -34,13 +34,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           )}
           <main id="main">{children}</main>
           <Footer />
+          <VisitorTracking />
         </StoreProvider>
-      </body>
-    </html>
   );
-  return process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
-    <ClerkProvider>{content}</ClerkProvider>
-  ) : (
-    content
-  );
+  return <html lang="en" data-type="product"><body className={`${sans.variable} ${serif.variable}`}>
+    {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <ClerkProvider>{content}</ClerkProvider> : content}
+  </body></html>;
 }

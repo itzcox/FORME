@@ -1,0 +1,28 @@
+[
+  {
+    "path": "/media/editorial/campaign.jpg",
+    "source": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b",
+    "license": "https://unsplash.com/license",
+    "usage": "Existing editorial artwork, not product inventory or a testimonial",
+    "retrievedAt": "2026-11-18",
+    "sha256": "b8bc6d916f3afbb9289e29665a9466046e8302052e6fd8c0d89309fd04d6a384",
+    "format": "JPEG",
+    "dimensions": [
+      1400,
+      2100
+    ]
+  },
+  {
+    "path": "/media/editorial/editorial.jpg",
+    "source": "https://images.unsplash.com/photo-1483985988355-763728e1935b",
+    "license": "https://unsplash.com/license",
+    "usage": "Existing editorial artwork, not product inventory or a testimonial",
+    "retrievedAt": "2026-11-18",
+    "sha256": "812f6ddd3cd1c7b56e905928d33fe3188e462ad72064adaa31cdb7eb53588764",
+    "format": "JPEG",
+    "dimensions": [
+      1100,
+      733
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { spawnSync, spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { parse } from "dotenv";
+import pg from "pg";
+import {build} from 'esbuild';
+await build({entryPoints:['tests/activity-monitor-entry.tsx'],bundle:true,outfile:'.local/activity-monitor-test.js',platform:'browser',jsx:'automatic'});
+const config = parse(readFileSync(".local/test.env")), url = new URL(config.DATABASE_URL);
+if (url.hostname !== "127.0.0.1" || url.port !== "55432" || url.pathname !== "/forme_test") throw new Error("Only the isolated local PostgreSQL instance is allowed.");
+const client = new pg.Client({ connectionString: url.toString() }); await client.connect();
+if (!(await client.query("SELECT 1 FROM pg_database WHERE datname='forme_paypal_browser'")).rowCount) await client.query('CREATE DATABASE "forme_paypal_browser"');
+await client.end(); url.pathname = "/forme_paypal_browser";
+process.env.DATABASE_URL = url.toString();
+const env = { ...process.env, DATABASE_URL: url.toString(), APP_URL: "http://127.0.0.1:3002", COMMERCE_ENABLED: "true", PAYPAL_ME_LIVE_APPROVED: "true", FORME_PAYPAL_TEST: "true", NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "", CLERK_SECRET_KEY: "", STRIPE_SECRET_KEY: "", RESEND_API_KEY: "", EMAIL_FROM: "" };
+const migration = spawnSync(process.execPath, ["node_modules/prisma/build/index.js", "migrate", "deploy"], { env, stdio: "inherit" });
+if (migration.status !== 0) process.exit(1);
+const { database } = await import("../src/lib/db"); const db = database(); const run = randomUUID();
+await db.rateLimit.deleteMany(); // Only this disposable fixture database; each test run starts with fresh counters.
+await db.storeSetting.upsert({ where: { key: "business" }, create: { key: "business", value: { legalName: "ISOLATED BROWSER TEST MERCHANT", address: "TEST ADDRESS", country: "US", supportEmail: "support@example.invalid", verified: true } }, update: { value: { legalName: "ISOLATED BROWSER TEST MERCHANT", address: "TEST ADDRESS", country: "US", supportEmail: "support@example.invalid", verified: true } } });
+await db.storeSetting.upsert({ where: { key: "paypal-me" }, create: { key: "paypal-me", value: { url: "https://paypal.me/FixtureOnly", currency: "USD", enabled: true, commercialEligible: true, eligibilityEvidence: "TEST FIXTURE ONLY, no real commercial account verified", taxMode: "not_required", taxEvidence: "ISOLATED BROWSER TEST, not merchant tax advice", noTaxStates: ["OR"] } }, update: { value: { url: "https://paypal.me/FixtureOnly", currency: "USD", enabled: true, commercialEligible: true, eligibilityEvidence: "TEST FIXTURE ONLY, no real commercial account verified", taxMode: "not_required", taxEvidence: "ISOLATED BROWSER TEST, not merchant tax advice", noTaxStates: ["OR"] } } });
+const product = await db.product.create({ data: { name: "ISOLATED TEST bag", slug: `browser-${run}`, description: "Browser fixture", department: "Women", category: "Handbags", material: "Test fixture", price: 12550, images: ["/media/user-bags/bag-01.jpg"], published: true, mediaVerified: true, variants: { create: { size: "One size", color: "Pink", stock: 20, sku: `browser-${run}` } } } });
+const shipping = await db.shippingMethod.create({ data: { name: "TEST Standard delivery", country: "US", amount: 525, minDays: 2, maxDays: 5, active: true } });
+writeFileSync(".local/paypal-browser-fixture.json", JSON.stringify({ databaseUrl: url.toString(), product: { ...product, colors: ["Pink"], sizes: ["One size"] }, shippingId: shipping.id }), { mode: 0o600 });
+await db.$disconnect();
+console.log("Starting an isolated fixture website on port 3002. PayPal requests must be intercepted by the test browser.");
+const child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "--hostname", "127.0.0.1", "--port", "3002"], { env, stdio: "inherit" });
+for (const signal of ["SIGINT", "SIGTERM"] as const) process.on(signal, () => child.kill(signal));
+child.on("exit", code => process.exit(code || 0));

@@ -1,0 +1,91 @@
+{
+  "at": "2026-11-18T17:32:08.749Z",
+  "results": [
+    {
+      "name": "DATABASE_URL",
+      "passed": true,
+      "detail": "present (value hidden)"
+    },
+    {
+      "name": "CLERK_SECRET_KEY",
+      "passed": true,
+      "detail": "present (value hidden)"
+    },
+    {
+      "name": "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY",
+      "passed": true,
+      "detail": "present (value hidden)"
+    },
+    {
+      "name": "APP_URL",
+      "passed": true,
+      "detail": "present (value hidden)"
+    },
+    {
+      "name": "RESEND_API_KEY",
+      "passed": false,
+      "detail": "not configured"
+    },
+    {
+      "name": "EMAIL_FROM",
+      "passed": false,
+      "detail": "not configured"
+    },
+    {
+      "name": "ABLY_API_KEY",
+      "passed": false,
+      "detail": "not configured"
+    },
+    {
+      "name": "CRON_SECRET",
+      "passed": false,
+      "detail": "not configured"
+    },
+    {
+      "name": "Public HTTPS origin",
+      "passed": false,
+      "detail": "a public HTTPS APP_URL is required"
+    },
+    {
+      "name": "Hosted encrypted database",
+      "passed": false,
+      "detail": "use a separate hosted PostgreSQL database with TLS"
+    },
+    {
+      "name": "Production Clerk instance",
+      "passed": false,
+      "detail": "development keys cannot qualify a production release"
+    },
+    {
+      "name": "Protected scheduler secret",
+      "passed": false,
+      "detail": "requires at least 32 characters"
+    },
+    {
+      "name": "Monitoring destination",
+      "passed": false,
+      "detail": "configure and verify a monitoring destination"
+    },
+    {
+      "name": "No automatic payment activation",
+      "passed": true,
+      "detail": "keep both gates false until eligibility and real transactions are verified"
+    },
+    {
+      "name": "Verified sellable inventory",
+      "passed": false,
+      "detail": "0 published, media-verified products with stock"
+    },
+    {
+      "name": "Published business policies",
+      "passed": false,
+      "detail": "0/4 required pages published"
+    },
+    {
+      "name": "Verified business identity",
+      "passed": false,
+      "detail": "legal identity and contact information must be verified"
+    }
+  ],
+  "ready": false
+}

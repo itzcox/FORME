@@ -1,126 +1,32 @@
-import { NextResponse } from "next/server";
-import Stripe from "stripe";
-import { database } from "@/lib/db";
-import { cartSchema, consolidate } from "@/lib/commerce";
-import { identity, sameOrigin } from "@/lib/security";
-export async function POST(req: Request) {
-  if (!(await sameOrigin()))
-    return NextResponse.json(
-      { error: "Request origin is not allowed" },
-      { status: 403 },
-    );
-  if (
-    process.env.COMMERCE_ENABLED !== "true" ||
-    !process.env.DATABASE_URL ||
-    !process.env.STRIPE_SECRET_KEY
-  )
-    return NextResponse.json(
-      { error: "Checkout is not configured yet." },
-      { status: 503 },
-    );
-  const input = cartSchema.safeParse(await req.json().catch(() => null));
-  if (!input.success)
-    return NextResponse.json(
-      { error: "Check the selected products and quantities." },
-      { status: 400 },
-    );
-  const db = database();
-  let orderId: string | undefined;
+import {z} from 'zod';
+import {database} from '@/lib/db';
+import {cartSchema} from '@/lib/commerce';
+import {identity,sameOrigin} from '@/lib/security';
+import {reserveOrder,startStripeCheckout,hash} from '@/lib/reservations';
+import {testStripe} from '@/lib/reconciliation';
+import {api,HttpError,jsonBody,rateLimit} from '@/lib/requests';
+const schema=cartSchema.extend({shippingMethodId:z.string().min(1).max(100),discountCode:z.string().trim().max(50).optional(),provider:z.enum(['stripe','crypto']).default('stripe')}).strict();
+export const GET=api(async()=>{
+  const enabled=process.env.COMMERCE_ENABLED==='true'&&Boolean(process.env.DATABASE_URL)&&Boolean(process.env.STRIPE_SECRET_KEY?.startsWith('sk_test_'));
+  const shipping=enabled?await database().shippingMethod.findMany({where:{active:true,country:'US'},select:{id:true,name:true,amount:true},orderBy:{amount:'asc'}}):[];
+  return Response.json({enabled,shipping},{headers:{'Cache-Control':'no-store'}});
+});
+export const POST=api(async(req)=>{
+  if(!(await sameOrigin()))throw new HttpError(403,'Request origin is not allowed');
+  if(process.env.COMMERCE_ENABLED!=='true'||!process.env.DATABASE_URL||!process.env.STRIPE_SECRET_KEY?.startsWith('sk_test_'))throw new HttpError(503,'Checkout is not configured for verified test payments.');
+  const key=z.uuid().safeParse(req.headers.get('idempotency-key')),owner=z.uuid().safeParse(req.headers.get('x-checkout-token'));
+  if(!key.success||!owner.success)throw new HttpError(400,'A checkout request key and owner token are required');
+  const user=await identity();
+  await rateLimit(req,'checkout',10,600);
+  if(user)await rateLimit(req,'checkout-user',5,600,user.userId);
+  const parsed=schema.safeParse(await jsonBody(req));if(!parsed.success)throw new HttpError(400,'Check selected products, shipping and quantities');
+  if(parsed.data.provider==='crypto'&&(process.env.STRIPE_CRYPTO_ENABLED!=='true'||process.env.MERCHANT_COUNTRY!=='US'))throw new HttpError(503,'This payment method is not enabled for the merchant');
   try {
-    const items = consolidate(input.data.items),
-      session = await identity();
-    // Guest checkout is supported by Stripe; local preview prices never enter this transaction.
-    const order = await db.$transaction(async (tx) => {
-      const lines = [];
-      for (const item of items) {
-        const variant = await tx.productVariant.findUnique({
-          where: {
-            productId_size_color: {
-              productId: item.productId,
-              size: item.size,
-              color: item.color,
-            },
-          },
-          include: { product: true },
-        });
-        if (
-          !variant ||
-          !variant.product.published ||
-          variant.product.price <= 0
-        )
-          throw new Error("A selected piece is unavailable");
-        const reserved = await tx.productVariant.updateMany({
-          where: { id: variant.id, stock: { gte: item.quantity } },
-          data: { stock: { decrement: item.quantity } },
-        });
-        if (reserved.count !== 1)
-          throw new Error("A selected size is out of stock");
-        lines.push({
-          variantId: variant.id,
-          sku: variant.sku,
-          name: variant.product.name,
-          size: variant.size,
-          color: variant.color,
-          price: variant.product.price,
-          quantity: item.quantity,
-        });
-      }
-      return tx.order.create({
-        data: {
-          userId: session?.userId,
-          subtotal: lines.reduce((sum, x) => sum + x.price * x.quantity, 0),
-          items: { create: lines },
-        },
-        include: { items: true },
-      });
-    });
-    orderId = order.id;
-    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY),
-      base = process.env.APP_URL || "http://localhost:3000";
-    const checkout = await stripe.checkout.sessions.create(
-      {
-        mode: "payment",
-        client_reference_id: order.id,
-        metadata: { orderId: order.id },
-        line_items: order.items.map((x) => ({
-          price_data: {
-            currency: "usd",
-            unit_amount: x.price,
-            product_data: {
-              name: x.name,
-              description: `${x.color} / ${x.size}`,
-            },
-          },
-          quantity: x.quantity,
-        })),
-        shipping_address_collection: { allowed_countries: ["US"] },
-        automatic_tax: { enabled: true },
-        invoice_creation: { enabled: true },
-        success_url: `${base}/order-confirmation?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${base}/cart`,
-        expires_at: Math.floor(Date.now() / 1000) + 1800,
-      },
-      { idempotencyKey: `checkout-${order.id}` },
-    );
-    await db.order.update({
-      where: { id: order.id },
-      data: { sessionId: checkout.id },
-    });
-    return NextResponse.json({ url: checkout.url });
-  } catch (error) {
-    // If Stripe accepted a session but a later database write failed, do not release a payable reservation.
-    if (orderId) {
-      const pending = await db.order.findUnique({ where: { id: orderId } });
-      if (pending && !pending.sessionId)
-        console.error("Checkout needs reconciliation", orderId);
-    }
-    console.error(
-      "Checkout failed",
-      error instanceof Error ? error.message : "unknown",
-    );
-    return NextResponse.json(
-      { error: "Unable to prepare checkout. Please try again later." },
-      { status: 409 },
-    );
+    const db=database(),order=await reserveOrder(db,{...parsed.data,requestKey:key.data,ownerHash:hash(`${user?.userId||'guest'}:${owner.data}`),userId:user?.userId});
+    const session=await startStripeCheckout(db,testStripe(),order);
+    return Response.json({url:session.url,orderId:order.id});
+  } catch(error) {
+    console.error('Checkout requires attention',{type:error instanceof Error?error.name:'unknown'});
+    throw new HttpError(409,'Unable to prepare this checkout. Retry the same request or contact support.');
   }
-}
+});

@@ -1,14 +1,16 @@
+import {api,jsonBody,rateLimit} from "@/lib/requests";
 import { administrator, sameOrigin } from "@/lib/security";
 import { database } from "@/lib/db";
 import { canTransition, requiresEvidence } from "@/lib/commerce";
 import { z } from "zod";
-export async function PATCH(
+export const PATCH=api(async(
   req: Request,
   { params }: { params: Promise<{ id: string }> },
-) {
+)=> {
   const user = await administrator();
   if (!user || !(await sameOrigin()))
     return Response.json({ error: "Not authorized" }, { status: 403 });
+  await rateLimit(req,"admin-fulfilment",20,60,user.userId);
   const input = z
     .object({
       status: z.enum([
@@ -20,7 +22,7 @@ export async function PATCH(
       ]),
       reference: z.string().trim().max(200).optional(),
     })
-    .safeParse(await req.json().catch(() => null));
+    .safeParse(await jsonBody(req));
   if (!input.success)
     return Response.json({ error: "Invalid update" }, { status: 400 });
   const { id } = await params;
@@ -77,4 +79,4 @@ export async function PATCH(
       { status: 409 },
     );
   }
-}
+});

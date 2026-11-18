@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { catalogSections } from "../src/lib/taxonomy";
+import userBags from "../src/data/user-bags.json";
 import { mkdir, writeFile } from "node:fs/promises";
-test("every category has 22 working product images", async ({
+test("every category includes its reference products and supplied additions", async ({
   page,
 }, testInfo) => {
   test.skip(
@@ -13,7 +14,8 @@ test("every category has 22 working product images", async ({
   for (const section of catalogSections) {
     for (const category of section.categories) {
       await page.goto(category.href);
-      await expect(page.getByRole("article")).toHaveCount(22);
+      const additions = userBags.filter(p => p.section === section.slug && p.categorySlug === category.slug).length;
+      await expect(page.getByRole("article")).toHaveCount(22 + additions);
       await expect(
         page.getByRole("combobox", { name: "Filter by Category" }),
       ).toBeEnabled();

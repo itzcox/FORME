@@ -76,7 +76,7 @@ test("catalog filtering and administration boundary", async ({ page }) => {
   await page
     .getByRole("combobox", { name: "Filter by Category" })
     .selectOption("Handbags");
-  await expect(page.getByText("22 pieces", { exact: true })).toBeVisible();
+  await expect(page.getByText("34 pieces", { exact: true })).toBeVisible();
   await page.goto("/admin");
   await expect(
     page.getByText("Administration is protected.", { exact: false }),

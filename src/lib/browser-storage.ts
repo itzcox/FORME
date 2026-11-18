@@ -23,7 +23,7 @@ export function readBag(value: unknown): BagItem[] {
           p[key].length > 0 &&
           p[key].every((s: unknown) => typeof s === "string" && s.length > 0),
       ) &&
-      p.images.every((s: string) => s.startsWith("https://")) &&
+      p.images.every((s: string) => s.startsWith("https://") || /^\/media\/user-bags\/bag-\d{2}\.jpg$/.test(s)) &&
       Number.isSafeInteger(p.price) &&
       p.price > 0 &&
       (p.currency === undefined || ["USD", "GBP"].includes(p.currency)) &&

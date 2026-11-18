@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-18T17:47:24.129Z",
+  "passed": [
+    "new accounts inactive",
+    "unverified default rejected",
+    "merchant redirection input rejected",
+    "rename",
+    "disable",
+    "soft removal preserves record",
+    "four audit entries"
+  ],
+  "sandboxTransactions": "NOT TESTED — authorized provider accounts unavailable"
+}

@@ -1,4 +1,4 @@
-import { auth } from "@clerk/nextjs/server";
+import { auth, clerkClient } from "@clerk/nextjs/server";
 import { headers } from "next/headers";
 export async function identity() {
   if (!process.env.CLERK_SECRET_KEY) return null;
@@ -8,10 +8,13 @@ export async function identity() {
 export async function administrator() {
   const session = await identity();
   if (!session) return null;
-  return (session.sessionClaims?.metadata as { role?: string } | undefined)
-    ?.role === "admin"
-    ? session
-    : null;
+  const factorAge=(session.sessionClaims as {fva?:number[]}).fva?.[1];
+  if(typeof factorAge!=='number'||factorAge<0||factorAge>10)return null;
+  // Read the authoritative role so promotions and revocations do not depend on stale token metadata.
+  try {
+    const user=await (await clerkClient()).users.getUser(session.userId);
+    return user.publicMetadata.role==='admin'?session:null;
+  } catch { return null; }
 }
 export async function sameOrigin() {
   const h = await headers(),

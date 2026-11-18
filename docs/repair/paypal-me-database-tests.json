@@ -1,0 +1,73 @@
+{
+  "at": "2026-11-18T17:52:35.247Z",
+  "database": "isolated local PostgreSQL",
+  "paypalNetwork": "not exercised",
+  "taxProvider": "documented no-tax fixture only",
+  "emailProvider": "mock transport only; no email sent",
+  "results": [
+    {
+      "name": "settings persist with an attributable audit record",
+      "passed": true
+    },
+    {
+      "name": "server calculates cents, quantities and shipping without trusting totals",
+      "passed": true
+    },
+    {
+      "name": "same quote with concurrent request keys creates one pending order and stock hold",
+      "passed": true
+    },
+    {
+      "name": "quote ownership and idempotency key binding reject other selections",
+      "passed": true
+    },
+    {
+      "name": "admin stock resets cannot overwrite a PayPal pending reservation",
+      "passed": true
+    },
+    {
+      "name": "independent simultaneous orders cannot oversell the final unit",
+      "passed": true
+    },
+    {
+      "name": "stale prices and expired quotes cannot create payable orders",
+      "passed": true
+    },
+    {
+      "name": "merchant changes affect new orders and preserve original payable links",
+      "passed": true
+    },
+    {
+      "name": "cancellation requests do not claim payment or release a still-payable stock hold",
+      "passed": true
+    },
+    {
+      "name": "unpaid orders cannot generate paid invoices",
+      "passed": true
+    },
+    {
+      "name": "reconciliation rejects wrong amounts, merchants and missing verification",
+      "passed": true
+    },
+    {
+      "name": "duplicate confirmations record one payment, invoice, email job and evidence event",
+      "passed": true
+    },
+    {
+      "name": "one transaction cannot pay two orders or be replaced on an already-paid order",
+      "passed": true
+    },
+    {
+      "name": "verified invoice PDF is generated from immutable payment and merchant snapshots",
+      "passed": true
+    },
+    {
+      "name": "email requires configuration and concurrent workers submit one PDF using idempotency",
+      "passed": true
+    },
+    {
+      "name": "email failures stay queued and retry with the same provider idempotency key",
+      "passed": true
+    }
+  ]
+}

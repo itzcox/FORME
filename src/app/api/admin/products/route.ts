@@ -1,11 +1,13 @@
+import {api,jsonBody,rateLimit} from "@/lib/requests";
 import { administrator, sameOrigin } from "@/lib/security";
 import { database } from "@/lib/db";
 import { productInput } from "@/lib/admin";
-export async function POST(req: Request) {
+export const POST=api(async (req: Request)=> {
   const user = await administrator();
   if (!user || !(await sameOrigin()))
     return Response.json({ error: "Not authorized" }, { status: 403 });
-  const data = productInput.safeParse(await req.json().catch(() => null));
+  await rateLimit(req,"admin-products",20,60,user.userId);
+  const data = productInput.safeParse(await jsonBody(req));
   if (!data.success)
     return Response.json(
       {
@@ -35,12 +37,13 @@ export async function POST(req: Request) {
       { status: 409 },
     );
   }
-}
-export async function PATCH(req: Request) {
+});
+export const PATCH=api(async (req: Request)=> {
   const user = await administrator();
   if (!user || !(await sameOrigin()))
     return Response.json({ error: "Not authorized" }, { status: 403 });
-  const body = await req.json().catch(() => null),
+  await rateLimit(req,"admin-products",20,60,user.userId);
+  const body = await jsonBody(req) as {id?:unknown;data?:unknown} | null,
     data = productInput.partial().safeParse(body?.data);
   if (!body?.id || !data.success)
     return Response.json({ error: "Invalid product update" }, { status: 400 });
@@ -66,4 +69,4 @@ export async function PATCH(req: Request) {
       { status: 409 },
     );
   }
-}
+});

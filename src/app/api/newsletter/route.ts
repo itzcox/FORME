@@ -1,3 +1,4 @@
+import {HttpError,jsonBody,rateLimit} from "@/lib/requests";
 import { z } from "zod";
 import { database } from "@/lib/db";
 import { sameOrigin } from "@/lib/security";
@@ -9,9 +10,12 @@ export async function POST(req: Request) {
       { message: "Subscriptions are not open yet. Please check back." },
       { status: 503 },
     );
+  let body:unknown;
+  try{await rateLimit(req,"newsletter",5,600);body=await jsonBody(req,2048);}
+  catch(error){return Response.json({message:error instanceof HttpError?error.message:"Subscriptions are unavailable."},{status:error instanceof HttpError?error.status:503});}
   const data = z
     .object({ email: z.email().max(254), consent: z.literal(true) })
-    .safeParse(await req.json().catch(() => null));
+    .strict().safeParse(body);
   if (!data.success)
     return Response.json(
       { message: "Enter a valid email and agree to receive emails." },

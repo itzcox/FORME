@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-18T17:47:19.249Z",
+  "database": "isolated local PostgreSQL",
+  "managedRealtime": "not configured or exercised",
+  "results": [
+    {
+      "name": "real activity persists, deduplicates and excludes visitor tokens from private history",
+      "passed": true
+    },
+    {
+      "name": "sessions require their original secret, reject withdrawn consent and spoofed commerce events",
+      "passed": true
+    },
+    {
+      "name": "end events remove active sessions without changing business data",
+      "passed": true
+    },
+    {
+      "name": "timeouts and seven-day retention are enforced with no repeated timeout event",
+      "passed": true
+    }
+  ]
+}

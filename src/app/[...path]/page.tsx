@@ -1,4 +1,5 @@
 import Link from "next/link";
+import {AccountSignOut} from '@/components/account-sign-out';
 import { notFound } from "next/navigation";
 import { SignIn, UserProfile } from "@clerk/nextjs";
 import { Catalog } from "@/components/catalog";
@@ -79,7 +80,9 @@ export default async function Route({
         (p) =>
           p.categorySlug === category.slug || p.category === category.label,
       );
-    if (root === "sale") items = [];
+    if (root === "sale") items = all.filter(p=>p.compareAtPrice&&p.compareAtPrice>p.price);
+    if (root === "new-arrivals" && process.env.NODE_ENV==='production') items=all.filter(p=>p.releaseAt&&Date.parse(p.releaseAt)>=Date.now()-90*86400000);
+    if (root === "collections" && process.env.NODE_ENV==='production') items=all.filter(p=>p.collectionId);
     const categories =
       section?.categories.map((c) => ({
         ...c,
@@ -106,16 +109,19 @@ export default async function Route({
   }
   if (root === "cart" || root === "checkout")
     return <Checkout cart={root === "cart"} />;
-  if (info[root])
+  if (info[root]) {
+    const published=process.env.DATABASE_URL?await database().contentPage.findUnique({where:{slug:root}}):null;
     return (
       <article className="prose">
-        <h1>{info[root].title}</h1>
-        <p>{info[root].body}</p>
+        <h1>{published?.published?published.title:info[root].title}</h1>
+        <p style={{whiteSpace:'pre-wrap'}}>{published?.published?published.body:process.env.NODE_ENV==='production'?'No published information is available yet.':info[root].body}</p>
+        {root==='privacy'&&<p>Optional browsing analytics requires your permission. It records an anonymous session ID, public page paths, shopping events, device category and country when provided by the hosting service. It never records passwords, payment-card details, form contents or keystrokes. Records expire after seven days. Use Privacy choices to decline or withdraw consent. Browser Do Not Track and Global Privacy Control signals are respected.</p>}
         <Link className="link" href="/collections">
           Explore the collection
         </Link>
       </article>
     );
+  }
   if (root === "unsubscribe")
     return (
       <article className="prose">
@@ -143,17 +149,22 @@ export default async function Route({
     const user = await identity();
     if (!user)
       return (
-        <div className="page">
+        <div className="page auth-page">
           <SignIn routing="hash" />
         </div>
       );
     if (path[1] === "settings" || path.length === 1)
       return (
         <div className="page">
-          <UserProfile routing="hash" />
-          <Link href="/account/orders" className="link">
-            View orders
-          </Link>
+          <h1 className="page-title">Your FORME.</h1>
+          <nav aria-label="Account navigation" className="account-navigation">
+            <Link href="/account" className="link">Profile & security</Link>
+            <Link href="/account/orders" className="link">Your orders</Link>
+            <Link href="/wishlist" className="link">Wishlist</Link>
+            <Link href="/admin" className="link">Admin control center</Link>
+            <AccountSignOut />
+          </nav>
+          <div className="account-profile"><UserProfile routing="hash" /></div>
         </div>
       );
     if (path[1] === "orders") {
@@ -169,7 +180,7 @@ export default async function Route({
           {orders.length ? (
             orders.map((o) => (
               <p key={o.id}>
-                <Link className="link" href={`/track-order?id=${o.id}`}>
+                <Link className="link" href={o.provider==='paypal-me'?`/orders/${o.id}`:`/track-order?id=${o.id}`}>
                   {o.id} · {o.paymentStatus} · {money(o.total || o.subtotal)}
                 </Link>
               </p>

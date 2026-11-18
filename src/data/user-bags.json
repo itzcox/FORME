@@ -1,0 +1,278 @@
+[
+  {
+    "id": "forme-bag-01",
+    "slug": "the-orchid-charm-bag",
+    "name": "The Orchid Charm Bag",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 17500,
+    "colors": [
+      "Purple"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-01.jpg"
+    ],
+    "description": "Textured purple handbag with top handles and a decorative chain.",
+    "preview": true
+  },
+  {
+    "id": "forme-bag-02",
+    "slug": "the-blush-chain-satchel",
+    "name": "The Blush Chain Satchel",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 18000,
+    "colors": [
+      "Pink"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-02.jpg"
+    ],
+    "description": "Pink satchel with top handles, a printed motif and gold-tone chain details.",
+    "preview": true
+  },
+  {
+    "id": "forme-bag-03",
+    "slug": "the-ivory-chain-mini",
+    "name": "The Ivory Chain Mini",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 16500,
+    "colors": [
+      "Cream"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-03.jpg"
+    ],
+    "description": "Cream flap bag with a top handle and oversized gold-tone chain detail.",
+    "preview": true
+  },
+  {
+    "id": "forme-bag-04",
+    "slug": "the-rose-jewel-satchel",
+    "name": "The Rose Jewel Satchel",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 19500,
+    "colors": [
+      "Pink"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-04.jpg"
+    ],
+    "description": "Pink top-handle satchel with jewel-style embellishments and a tassel detail.",
+    "preview": true
+  },
+  {
+    "id": "forme-bag-05",
+    "slug": "the-rose-bow-handbag",
+    "name": "The Rose Bow Handbag",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 17000,
+    "colors": [
+      "Pink"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-05.jpg"
+    ],
+    "description": "Pink handbag with a bow, heart-shaped detail and decorative pearl-style charms.",
+    "preview": true
+  },
+  {
+    "id": "forme-bag-06",
+    "slug": "the-champagne-shimmer-bag",
+    "name": "The Champagne Shimmer Bag",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 20000,
+    "colors": [
+      "Cream"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-06.jpg"
+    ],
+    "description": "Cream top-handle bag with a shimmering flap and gold-tone tassel detail.",
+    "preview": true
+  },
+  {
+    "id": "forme-bag-07",
+    "slug": "the-cloud-braid-shoulder-bag",
+    "name": "The Cloud Braid Shoulder Bag",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 18500,
+    "colors": [
+      "White"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-07.jpg"
+    ],
+    "description": "White flap bag with a braided handle and a separate shoulder strap pictured.",
+    "preview": true
+  },
+  {
+    "id": "forme-bag-08",
+    "slug": "the-onyx-ring-handbag",
+    "name": "The Onyx Ring Handbag",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 18000,
+    "colors": [
+      "Black"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-08.jpg"
+    ],
+    "description": "Glossy black handbag with circular gold-tone handles.",
+    "preview": true
+  },
+  {
+    "id": "forme-bag-09",
+    "slug": "the-contrast-bow-satchel",
+    "name": "The Contrast Bow Satchel",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 17500,
+    "colors": [
+      "Black / Cream"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-09.jpg"
+    ],
+    "description": "Cream and black satchel with quilted detailing, a bow and decorative charms.",
+    "preview": true
+  },
+  {
+    "id": "forme-bag-10",
+    "slug": "the-ivory-quilt-mini",
+    "name": "The Ivory Quilt Mini",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 15000,
+    "colors": [
+      "Cream"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-10.jpg"
+    ],
+    "description": "Cream mini handbag with diamond quilting, rounded handles and gold-tone chain details.",
+    "preview": true
+  },
+  {
+    "id": "forme-bag-11",
+    "slug": "the-silver-sparkle-mini",
+    "name": "The Silver Sparkle Mini",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 20000,
+    "colors": [
+      "Silver"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-11.jpg"
+    ],
+    "description": "Silver-tone mini handbag with all-over sparkling embellishments and a chain strap.",
+    "preview": true
+  },
+  {
+    "id": "forme-bag-12",
+    "slug": "the-merlot-bow-handbag",
+    "name": "The Merlot Bow Handbag",
+    "category": "Handbags",
+    "department": "Women",
+    "section": "bags",
+    "categorySlug": "handbags",
+    "currency": "USD",
+    "price": 17000,
+    "colors": [
+      "Burgundy"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "material": "Composition and care details awaiting supplier confirmation",
+    "images": [
+      "/media/user-bags/bag-12.jpg"
+    ],
+    "description": "Burgundy handbag with a bow, heart-shaped detail and decorative pearl-style charms.",
+    "preview": true
+  }
+]

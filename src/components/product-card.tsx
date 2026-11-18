@@ -19,7 +19,7 @@ export function ProductCard({ product: p }: { product: Product }) {
   return (
     <article className="product-card">
       <div className="product-photo">
-        <Link href={`/products/${p.slug}`}>
+        <Link href={`/products/${p.slug}`} prefetch={false}>
           <ProductImage
             src={p.images[0]}
             alt={p.name}
@@ -39,12 +39,12 @@ export function ProductCard({ product: p }: { product: Product }) {
           )}
         </Link>
         <WishButton id={p.id} />
-        <Link className="quick-add" href={`/products/${p.slug}`}>
+        <Link className="quick-add" href={`/products/${p.slug}`} prefetch={false}>
           Choose options
         </Link>
       </div>
       <div className="product-meta">
-        <Link href={`/products/${p.slug}`}>{p.name}</Link>
+        <Link href={`/products/${p.slug}`} prefetch={false}>{p.name}</Link>
         <span>{money(p.price, p.currency)}</span>
       </div>
       <div

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { previewProducts } from "./catalog";
+import { asosPreviewProducts as previewProducts } from "./asos-preview";
 import { catalogSections } from "./taxonomy";
 import { money, bagTotals } from "./format";
 describe("expanded reference catalog", () => {

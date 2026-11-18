@@ -1,0 +1,18 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {randomUUID} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {parse} from 'dotenv';
+Object.assign(process.env,parse(readFileSync('.local/test.env')));
+if(!process.env.DATABASE_URL?.includes('@127.0.0.1:55432/forme_test'))throw new Error('Isolated database required');
+const {database}=await import('../src/lib/db');const {ingestActivity,activityHistory,expireActivity}=await import('../src/lib/activity');const {hash}=await import('../src/lib/reservations');
+const db=database(),sessionId=randomUUID(),token=randomUUID(),startId=randomUUID(),eventId=randomUUID();
+const input={sessionId,token,device:'desktop' as const,events:[{id:startId,name:'SESSION_STARTED' as const,path:'/'},{id:eventId,name:'PAGE_OPENED' as const,path:'/bags'}]};
+const results:{name:string;passed:boolean;error?:string}[]=[];
+async function check(name:string,run:()=>Promise<void>){try{await run();results.push({name,passed:true});console.log(`PASS ${name}`);}catch(e){results.push({name,passed:false,error:e instanceof Error?e.message:'unknown'});console.error(`FAIL ${name}`);}}
+try{
+ await check('real activity persists, deduplicates and excludes visitor tokens from private history',async()=>{await ingestActivity(input,'US');await ingestActivity(input,'US');assert.equal(await db.activityEvent.count({where:{sessionId}}),2);await db.$disconnect();const history=await activityHistory({q:sessionId});assert.equal(history.events.length,2);assert.ok(!JSON.stringify(history).includes(token));assert.ok(!JSON.stringify(history).includes(hash(token)));assert.equal(history.events[0].country,'US');});
+ await check('sessions require their original secret, reject withdrawn consent and spoofed commerce events',async()=>{await assert.rejects(()=>ingestActivity({...input,token:randomUUID()}));await db.visitorSession.update({where:{id:sessionId},data:{revokedAt:new Date()}});await assert.rejects(()=>ingestActivity(input));await db.visitorSession.update({where:{id:sessionId},data:{revokedAt:null}});await assert.rejects(()=>ingestActivity({...input,events:[{id:randomUUID(),name:'PAYMENT_VERIFIED',path:'/checkout'}]} as any));await assert.rejects(()=>ingestActivity({...input,events:[{id:randomUUID(),name:'PAGE_OPENED',path:'/account?email=private'}]} as any));});
+ await check('end events remove active sessions without changing business data',async()=>{await ingestActivity({...input,events:[{id:randomUUID(),name:'SESSION_ENDED',path:'/bags'}]});assert.ok((await db.visitorSession.findUniqueOrThrow({where:{id:sessionId}})).endedAt);});
+ await check('timeouts and seven-day retention are enforced with no repeated timeout event',async()=>{await db.visitorSession.update({where:{id:sessionId},data:{endedAt:null,lastSeenAt:new Date(Date.now()-31*60000)}});await expireActivity();await expireActivity();assert.equal(await db.activityEvent.count({where:{sessionId,name:'SESSION_TIMED_OUT'}}),1);await db.visitorSession.update({where:{id:sessionId},data:{lastSeenAt:new Date(Date.now()-8*86400000)}});await expireActivity();assert.equal(await db.visitorSession.count({where:{id:sessionId}}),0);assert.equal(await db.activityEvent.count({where:{sessionId}}),0);});
+}finally{await db.visitorSession.deleteMany({where:{id:sessionId}});await db.$disconnect();}
+mkdirSync('docs/repair',{recursive:true});writeFileSync('docs/repair/activity-database-tests.json',JSON.stringify({at:new Date().toISOString(),database:'isolated local PostgreSQL',managedRealtime:'not configured or exercised',results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

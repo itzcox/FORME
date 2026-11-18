@@ -1,0 +1,72 @@
+{
+  "run": "test-330637aa-2774-4ee7-8e2e-c9ec1e13e8c3",
+  "at": "2026-11-18T17:47:23.158Z",
+  "database": "isolated PostgreSQL on loopback",
+  "providerNetwork": "not exercised; provider fixtures only",
+  "results": [
+    {
+      "name": "migration and real write/read persistence",
+      "passed": true
+    },
+    {
+      "name": "concurrent identical request reserves once",
+      "passed": true
+    },
+    {
+      "name": "stock concurrency never oversells",
+      "passed": true
+    },
+    {
+      "name": "concurrent reservation release restores stock once",
+      "passed": true
+    },
+    {
+      "name": "definite provider rejection releases reservation",
+      "passed": true
+    },
+    {
+      "name": "ambiguous provider failure preserves stock and stable retry key",
+      "passed": true
+    },
+    {
+      "name": "database write failure after provider success never releases payable stock",
+      "passed": true
+    },
+    {
+      "name": "verified expiration releases once across duplicate and later failure events",
+      "passed": true
+    },
+    {
+      "name": "paid event is atomic and idempotent without delivery claims",
+      "passed": true
+    },
+    {
+      "name": "amount, session identity and live-mode mismatches are rejected",
+      "passed": true
+    },
+    {
+      "name": "completed asynchronous unpaid session keeps reservation despite elapsed time",
+      "passed": true
+    },
+    {
+      "name": "successful refund records money once without restocking shipped goods",
+      "passed": true
+    },
+    {
+      "name": "database rejects negative stock independently of application checks",
+      "passed": true
+    },
+    {
+      "name": "rate limit counter is atomic across parallel requests",
+      "passed": true
+    },
+    {
+      "name": "chunked body limit works without a Content-Length header",
+      "passed": true
+    },
+    {
+      "name": "real SDK signature validation rejects tampering",
+      "passed": true
+    }
+  ]
+}

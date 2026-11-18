@@ -3,10 +3,15 @@ import { notFound } from "next/navigation";
 import { administrator } from "@/lib/security";
 import { database } from "@/lib/db";
 import { money } from "@/lib/catalog";
+import {OperationsPanel} from '@/components/operations-panel';
+import {OrderActions} from '@/components/order-actions';
+import {PaypalReconciliation} from '@/components/paypal-me-settings';
+import {AdminAccess} from '@/components/admin-access';
 import {
   AdminForm,
   PublishButton,
   OrderControls,
+  ProductTaxCode,
 } from "@/components/admin-controls";
 const navigation = [
   "overview",
@@ -25,8 +30,10 @@ const navigation = [
 ];
 export default async function Admin({
   params,
+  searchParams,
 }: {
   params: Promise<{ section?: string[] }>;
+  searchParams: Promise<{page?:string}>;
 }) {
   const parts = (await params).section || [],
     section = parts[0] || "overview",
@@ -41,20 +48,22 @@ export default async function Admin({
     content = (
       <>
         <div className="notice">
-          Administration is protected. Configure secure sign-in and an
-          administrator role to access business records.
+          {!process.env.DATABASE_URL?'The administration database is not connected.':'Administrator access requires an admin role and recent authenticator verification. Use the verification button below to continue.'}
         </div>
         <p>
-          No customer, payment or revenue data is displayed in this preview.
+          No customer, payment or revenue data is displayed until administrator verification succeeds.
         </p>
-        <Link href="/account" className="link">
+        {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <AdminAccess/> : <Link href="/account" className="link">
           Administrator sign-in
-        </Link>
+        </Link>}
       </>
     );
   else {
     const db = database();
-    if (section === "products" || section === "inventory") {
+    if (['collections','discounts','analytics','payments','customers','content','support','settings'].includes(section)) {
+      const requested=Number((await searchParams).page||1);
+      content=<OperationsPanel module={section} page={Number.isInteger(requested)&&requested>0&&requested<=10000?requested:1}/>;
+    } else if (section === "products" || section === "inventory") {
       const products = await db.product.findMany({
         include: { variants: true },
         orderBy: { createdAt: "desc" },
@@ -79,7 +88,7 @@ export default async function Admin({
                       <br />
                       <small>{p.id}</small>
                     </td>
-                    <td>{money(p.price)}</td>
+                    <td>{money(p.price)}{section==='products'&&<ProductTaxCode id={p.id} code={p.taxCode}/>}</td>
                     <td>
                       {p.variants.map((v) => (
                         <div key={v.id}>
@@ -101,7 +110,7 @@ export default async function Admin({
     } else if (section === "orders" && parts[1]) {
       const order = await db.order.findUnique({
         where: { id: parts[1] },
-        include: { items: true, events: { orderBy: { createdAt: "asc" } } },
+        include: { items: true, events: { orderBy: { createdAt: "asc" } }, notes:{orderBy:{createdAt:'asc'}}, reminders:{orderBy:{dueAt:'asc'}} },
       });
       const last = order?.events.at(-1)?.status;
       content = order ? (
@@ -111,6 +120,7 @@ export default async function Admin({
             {money(order.total ?? order.subtotal)}
           </p>
           <p>{order.email}</p>
+          {order.shippingAddress&&<div className="notice"><strong>Shipping address</strong><p>{order.customerName}</p>{Object.entries(order.shippingAddress as Record<string,unknown>).filter(([,value])=>value).map(([key,value])=><p key={key}>{String(value)}</p>)}</div>}
           <div className="table-wrap">
             <table>
               <thead>
@@ -143,15 +153,20 @@ export default async function Admin({
               </li>
             ))}
           </ol>
-          {order.paymentStatus === "PAID" && (
+          {['PAID','PARTIALLY_REFUNDED'].includes(order.paymentStatus) && (
             <OrderControls
               key={last}
               id={order.id}
               status={
-                last && last !== "PAYMENT_CONFIRMED" ? last : "UNFULFILLED"
+                ['OUT_FOR_DELIVERY','DELIVERED'].includes(order.deliveryStatus)?order.deliveryStatus:order.fulfilmentStatus
               }
             />
           )}
+          {order.provider==='paypal-me'&&order.paymentStatus==='PAYMENT_PENDING'&&<PaypalReconciliation id={order.id} total={order.total!} merchantUrl={(order.merchantSnapshot as {url:string}).url}/>}
+          {order.provider==='paypal-me'&&order.invoiceNumber&&<p>Invoice: {order.invoiceNumber} · Payment reference: {order.providerReference}</p>}
+          <OrderActions id={order.id} refundable={['PAID','PARTIALLY_REFUNDED'].includes(order.paymentStatus)&&order.provider==='stripe'?(order.total||0)-order.refundedAmount:0}/>
+          <h2>Processing reminders</h2><ol>{order.reminders.map(r=><li key={r.id}>{r.kind} · {r.dueAt.toISOString()} · {r.completedAt?'Reviewed':'Awaiting review'}</li>)}</ol>
+          <h2>Saved internal notes</h2><ol>{order.notes.map(note=><li key={note.id}>{note.createdAt.toISOString()} · {note.actorId}<p style={{whiteSpace:'pre-wrap'}}>{note.body}</p></li>)}</ol>
         </>
       ) : (
         <p>Order not found.</p>

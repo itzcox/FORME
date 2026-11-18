@@ -32,8 +32,8 @@ export function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} FORME.</span>
-        <span>United States · Reference prices</span>
-        <span>
+        <span>{process.env.NODE_ENV==='production'?'USD':'United States · Reference prices'}</span>
+        {process.env.NODE_ENV!=='production'&&<span>
           Editorial via Unsplash · Clothing references via{" "}
           <a
             href="https://www.asos.com/"
@@ -42,7 +42,7 @@ export function Footer() {
           >
             ASOS
           </a>
-        </span>
+        </span>}
       </div>
     </footer>
   );

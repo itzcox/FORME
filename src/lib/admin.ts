@@ -10,6 +10,7 @@ export const productInput = z.object({
   category: z.string().min(1).max(80),
   department: z.enum(["Women", "Men", "Accessories"]),
   material: z.string().min(1).max(200),
+  taxCode: z.string().regex(/^txcd_\d{8}$/).nullable().optional(),
   price: z.number().int().min(1).max(10000000),
   images: z
     .array(

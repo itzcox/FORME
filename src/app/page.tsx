@@ -6,6 +6,9 @@ import { ProductCard } from "@/components/product-card";
 import { Newsletter } from "@/components/newsletter";
 import { sectionFor } from "@/lib/taxonomy";
 import { ProductImage } from "@/components/product-image";
+import Image from 'next/image';
+export const metadata={alternates:{canonical:'/'}};
+export const dynamic='force-dynamic';
 export default async function Home() {
   const catalog = await products();
   return (
@@ -28,10 +31,11 @@ export default async function Home() {
           <span className="hero-foot">A new perspective on everyday style</span>
         </div>
         <div className="hero-photo">
-          <img
+          <Image
             src={campaign}
             alt="Contemporary fashion in natural light"
             fetchPriority="high"
+            sizes="(max-width: 768px) 100vw, 55vw"
             width="1400"
             height="1600"
           />
@@ -96,16 +100,18 @@ export default async function Home() {
           </Link>
         </div>
         <div className="product-grid">
+          {!catalog.length&&<p>No products are available yet.</p>}
           {catalog.slice(0, 4).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>
       <section className="collection-feature">
-        <img
+        <Image
           src={editorial}
           alt="An editorial study of silhouette and everyday dressing"
           loading="lazy"
+          sizes="(max-width: 768px) 100vw, 50vw"
           width="1100"
           height="1300"
         />

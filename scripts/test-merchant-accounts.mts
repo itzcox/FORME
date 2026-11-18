@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {parse} from 'dotenv';
+Object.assign(process.env,parse(readFileSync('.local/test.env')));
+if(!process.env.DATABASE_URL?.includes('@127.0.0.1:55432/forme_test'))throw new Error('Isolated test database required');
+const {database}=await import('../src/lib/db');const {changeMerchant,merchantChange}=await import('../src/lib/merchant-accounts');const db=database();
+const created=await changeMerchant({action:'add',provider:'paypal'},'test-admin',db);
+const original=await db.merchantAccount.findUniqueOrThrow({where:{id:created.id}});
+assert.equal(original.state,'VERIFICATION_REQUIRED');assert.equal(original.isDefault,false);
+assert.equal(merchantChange.safeParse({action:'rename',id:created.id,displayName:'Example',merchantId:'redirect'}).success,false);
+await assert.rejects(()=>changeMerchant({action:'default',id:created.id},'test-admin',db));
+await changeMerchant({action:'rename',id:created.id,displayName:'Test merchant alias'},'test-admin',db);
+await changeMerchant({action:'disable',id:created.id},'test-admin',db);
+await changeMerchant({action:'remove',id:created.id},'test-admin',db);
+const archived=await db.merchantAccount.findUniqueOrThrow({where:{id:created.id}});assert.ok(archived.removedAt);assert.equal(archived.displayName,'Test merchant alias');
+assert.equal(await db.auditLog.count({where:{entityId:created.id}}),4);
+writeFileSync('docs/repair/merchant-account-tests.json',JSON.stringify({at:new Date().toISOString(),passed:['new accounts inactive','unverified default rejected','merchant redirection input rejected','rename','disable','soft removal preserves record','four audit entries'],sandboxTransactions:'NOT TESTED — authorized provider accounts unavailable'},null,2));
+await db.$disconnect();console.log('PASS 7 local merchant-account checks. No provider sandbox transactions performed.');

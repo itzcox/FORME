@@ -2,6 +2,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { transitions, requiresEvidence } from "@/lib/commerce";
+export function ProductTaxCode({id, code}:{id:string;code:string|null}) {
+  const [message,setMessage]=useState(''),[busy,setBusy]=useState(false); const router=useRouter();
+  return <details><summary>Tax classification</summary><form onSubmit={async e=>{
+    e.preventDefault();setBusy(true);setMessage('');
+    try {const value=String(new FormData(e.currentTarget).get('taxCode')||'');const r=await fetch('/api/admin/products',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,data:{taxCode:value||null}})});const result=await r.json();if(!r.ok)throw new Error(result.error);setMessage('Saved.');router.refresh();}
+    catch(error){setMessage(error instanceof Error?error.message:'Unable to save.');}finally{setBusy(false);}
+  }}><label className="field">Verified Stripe Tax code<input className="input" name="taxCode" defaultValue={code||''} pattern="txcd_[0-9]{8}" placeholder="txcd_…"/></label><button className="link" disabled={busy}>Save tax code</button><p role="status">{message}</p></form></details>;
+}
 export function AdminForm({
   kind,
   productId,
@@ -26,6 +34,7 @@ export function AdminForm({
                 ...data,
                 price: Math.round(Number(data.price) * 100),
                 published: false,
+                taxCode: String(data.taxCode || '') || null,
                 images: String(data.images)
                   .split("\n")
                   .map((s) => s.trim())
@@ -96,6 +105,7 @@ export function AdminForm({
             HTTPS image URLs, one per line
             <textarea name="images" required />
           </label>
+          <label className="field">Verified Stripe Tax code (optional until checkout)<input name="taxCode" placeholder="txcd_…" pattern="txcd_[0-9]{8}"/></label>
           <p className="small muted">
             New products are saved as drafts. Add verified variant stock before
             publishing.

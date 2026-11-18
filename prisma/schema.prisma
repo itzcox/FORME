@@ -18,6 +18,14 @@ model Product {
  published Boolean @default(false)
  createdAt DateTime @default(now())
  variants ProductVariant[]
+ collectionId String?
+ collection Collection? @relation(fields:[collectionId],references:[id])
+ compareAtPrice Int?
+ releaseAt DateTime @default(now())
+ measurements String?
+ mediaVerified Boolean @default(false)
+ taxCode String?
+ reviews Review[]
  @@index([published, category])
 }
 model ProductVariant {
@@ -41,12 +49,44 @@ model Order {
  total Int?
  currency String @default("usd")
  sessionId String? @unique
+ requestKey String? @unique
+ requestHash String?
+ ownerHash String?
+ provider String @default("stripe")
+ merchantAccountId String?
+ merchantAccount MerchantAccount? @relation(fields:[merchantAccountId],references:[id],onDelete:Restrict)
+ merchantSnapshot Json?
+ checkoutState String @default("NEW")
+ reservationStatus String @default("HELD")
+ expiresAt DateTime?
+ checkoutParams Json?
+ checkoutUrl String?
+ providerReference String? @unique
+ paymentIntentId String?
+ shippingAddress Json?
+ billingAddress Json?
+ customerName String?
+ shippingMethod String?
+ shippingAmount Int @default(0)
+ taxAmount Int @default(0)
+ discountAmount Int @default(0)
+ discountId String?
+ refundedAmount Int @default(0)
+ invoiceNumber String? @unique
+ invoiceUrl String?
+ invoiceData Json?
+ reminders Reminder[]
+ payments PaymentRecord[]
+ refunds RefundRequest[]
+ notes OrderNote[]
+ tickets SupportTicket[]
  createdAt DateTime @default(now())
  updatedAt DateTime @updatedAt
  items OrderItem[]
  events TrackingEvent[]
  @@index([userId,createdAt])
  @@index([paymentStatus,createdAt])
+ @@index([reservationStatus,expiresAt])
 }
 model OrderItem {
  id String @id @default(cuid())
@@ -59,6 +99,7 @@ model OrderItem {
  color String
  price Int
  quantity Int
+ productId String?
 }
 model TrackingEvent {
  id String @id @default(cuid())
@@ -89,4 +130,219 @@ model NewsletterSubscription {
  token String @unique @default(uuid())
  consentAt DateTime @default(now())
  unsubscribedAt DateTime?
+}
+model Collection {
+ id String @id @default(cuid())
+ name String
+ slug String @unique
+ description String
+ published Boolean @default(false)
+ products Product[]
+ createdAt DateTime @default(now())
+}
+model Discount {
+ id String @id @default(cuid())
+ code String @unique
+ kind String
+ value Int
+ minimum Int @default(0)
+ maxUses Int?
+ uses Int @default(0)
+ startsAt DateTime @default(now())
+ expiresAt DateTime?
+ active Boolean @default(false)
+ createdAt DateTime @default(now())
+}
+model ShippingMethod {
+ id String @id @default(cuid())
+ name String
+ amount Int
+ country String @default("US")
+ minDays Int
+ maxDays Int
+ active Boolean @default(false)
+}
+model PaymentRecord {
+ id String @id @default(cuid())
+ orderId String
+ order Order @relation(fields:[orderId],references:[id])
+ provider String
+ merchantAccountId String?
+ reference String @unique
+ kind String
+ status String
+ amount Int
+ currency String @default("usd")
+ detail Json?
+ createdAt DateTime @default(now())
+ @@index([orderId,createdAt])
+}
+model RefundRequest {
+ id String @id @default(cuid())
+ requestKey String @unique
+ merchantAccountId String?
+ orderId String
+ order Order @relation(fields:[orderId],references:[id])
+ amount Int
+ reason String
+ actorId String
+ status String @default("PENDING")
+ providerReference String? @unique
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model ContentPage {
+ id String @id @default(cuid())
+ slug String @unique
+ title String
+ body String
+ published Boolean @default(false)
+ updatedAt DateTime @updatedAt
+}
+model StoreSetting {
+ key String @id
+ value Json
+ updatedAt DateTime @updatedAt
+}
+model CustomerProfile {
+ userId String @id
+ email String?
+ name String?
+ marketingConsent Boolean @default(false)
+ blocked Boolean @default(false)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model CustomerAddress {
+ id String @id @default(cuid())
+ userId String
+ label String
+ address Json
+ createdAt DateTime @default(now())
+ @@index([userId])
+}
+model SupportTicket {
+ id String @id @default(cuid())
+ orderId String?
+ order Order? @relation(fields:[orderId],references:[id])
+ userId String?
+ email String
+ subject String
+ message String
+ status String @default("OPEN")
+ response String?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model OrderNote {
+ id String @id @default(cuid())
+ orderId String
+ order Order @relation(fields:[orderId],references:[id])
+ actorId String
+ body String
+ createdAt DateTime @default(now())
+}
+model Reminder {
+ id String @id @default(cuid())
+ orderId String
+ order Order @relation(fields:[orderId],references:[id])
+ kind String
+ dueAt DateTime
+ completedAt DateTime?
+ @@unique([orderId,kind])
+ @@index([completedAt,dueAt])
+}
+model Outbox {
+ id String @id @default(cuid())
+ key String @unique
+ kind String
+ payload Json
+ status String @default("PENDING")
+ attempts Int @default(0)
+ dueAt DateTime @default(now())
+ lockedAt DateTime?
+ sentAt DateTime?
+ lastError String?
+ @@index([status,dueAt])
+}
+model RateLimit {
+ key String @id
+ count Int
+ expiresAt DateTime
+ @@index([expiresAt])
+}
+model Review {
+ id String @id @default(cuid())
+ productId String
+ product Product @relation(fields:[productId],references:[id])
+ userId String
+ rating Int
+ body String
+ approved Boolean @default(false)
+ createdAt DateTime @default(now())
+ @@unique([productId,userId])
+}
+model MediaAsset {
+ id String @id @default(cuid())
+ path String @unique
+ sha256 String
+ source String
+ license String
+ approvedBy String
+ createdAt DateTime @default(now())
+}
+model MerchantAccount {
+ id String @id @default(cuid())
+ provider String
+ label String
+ displayName String
+ environment String @default("sandbox")
+ merchantId String?
+ credentialRef String?
+ state String @default("VERIFICATION_REQUIRED")
+ isDefault Boolean @default(false)
+ onboardingReference String?
+ verifiedAt DateTime?
+ sandboxTestedAt DateTime?
+ removedAt DateTime?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ orders Order[]
+ @@unique([provider,label])
+ @@unique([provider,environment,merchantId])
+}
+model CheckoutQuote {
+ id String @id @default(cuid())
+ ownerHash String
+ payload Json
+ expiresAt DateTime
+ orderId String? @unique
+ createdAt DateTime @default(now())
+ @@index([expiresAt])
+}
+model VisitorSession {
+ id String @id
+ tokenHash String
+ device String
+ country String?
+ startedAt DateTime @default(now())
+ lastSeenAt DateTime @default(now())
+ endedAt DateTime?
+ revokedAt DateTime?
+ events ActivityEvent[]
+ @@index([lastSeenAt])
+}
+model ActivityEvent {
+ id String @id @default(cuid())
+ dedupeKey String @unique
+ sessionId String?
+ session VisitorSession? @relation(fields:[sessionId],references:[id],onDelete:Cascade)
+ name String
+ path String
+ identifier String?
+ source String @default("browser")
+ createdAt DateTime @default(now())
+ @@index([createdAt,id])
+ @@index([sessionId,createdAt])
+ @@index([name,createdAt])
 }

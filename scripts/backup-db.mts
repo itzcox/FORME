@@ -1,0 +1,10 @@
+import {spawnSync} from 'node:child_process';
+import {mkdirSync,statSync} from 'node:fs';
+import path from 'node:path';
+const url=new URL(process.env.DATABASE_URL||'');
+const directory=path.resolve('backups');mkdirSync(directory,{recursive:true});
+const file=path.join(directory,`forme-${new Date().toISOString().replace(/[:.]/g,'-')}.dump`);
+const env={...process.env,PGHOST:url.hostname,PGPORT:url.port||'5432',PGUSER:decodeURIComponent(url.username),PGPASSWORD:decodeURIComponent(url.password),PGDATABASE:url.pathname.slice(1),PGSSLMODE:url.searchParams.get('sslmode')||'prefer'};
+const result=spawnSync(process.env.PG_DUMP_PATH||'pg_dump',['--format=custom','--no-owner','--no-acl','--file',file],{env,stdio:['ignore','ignore','pipe']});
+if(result.error||result.status!==0)throw new Error('Database backup failed. Check connectivity and PG_DUMP_PATH; private provider output is omitted.');
+console.log(`Backup created: ${file} (${statSync(file).size} bytes). Store an encrypted copy off this computer; a local file alone is not production backup protection.`);

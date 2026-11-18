@@ -14,6 +14,7 @@ import type { Product } from "@/lib/catalog";
 import { money, bagTotals } from "@/lib/format";
 import { readBag } from "@/lib/browser-storage";
 import { ProductImage } from "./product-image";
+import {trackActivity} from '@/lib/visitor-client';
 export type BagItem = {
   product: Product;
   size: string;
@@ -62,6 +63,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, [bag, saved, ready]);
   const add = (product: Product, size: string, color: string) => {
+    trackActivity('CART_ADDED',product.id);
     setBag((old) => {
       const i = old.findIndex(
         (x) =>
@@ -75,7 +77,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
     setOpen(true);
   };
-  const change = (index: number, q: number) =>
+  const change = (index: number, q: number) => {
+    if(q===0&&bag[index])trackActivity('CART_REMOVED',bag[index].product.id);
     setBag((old) =>
       old
         .map((x, i) =>
@@ -83,6 +86,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         )
         .filter((x) => x.quantity > 0),
     );
+  };
   const toggle = (id: string) =>
     setSaved((old) =>
       old.includes(id) ? old.filter((x) => x !== id) : [...old, id],
