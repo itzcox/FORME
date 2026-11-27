@@ -3,6 +3,6 @@
   "framework": "nextjs",
   "git": { "deploymentEnabled": false },
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm db:generate && pnpm build",
+  "buildCommand": "pnpm db:generate && node scripts/vercel-catalog-setup.mjs && pnpm build",
   "crons": [{ "path": "/api/jobs/maintenance", "schedule": "0 3 * * *" }]
 }
