@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-18T17:32:08.749Z",
+  "at": "2026-11-27T09:20:36.136Z",
   "results": [
     {
       "name": "DATABASE_URL",
@@ -7,12 +7,12 @@
       "detail": "present (value hidden)"
     },
     {
-      "name": "CLERK_SECRET_KEY",
+      "name": "NEXT_PUBLIC_SUPABASE_URL",
       "passed": true,
       "detail": "present (value hidden)"
     },
     {
-      "name": "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY",
+      "name": "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
       "passed": true,
       "detail": "present (value hidden)"
     },
@@ -52,9 +52,9 @@
       "detail": "use a separate hosted PostgreSQL database with TLS"
     },
     {
-      "name": "Production Clerk instance",
-      "passed": false,
-      "detail": "development keys cannot qualify a production release"
+      "name": "Supabase authentication configured",
+      "passed": true,
+      "detail": "real sign-in, verified email and administrator MFA must also be tested before release"
     },
     {
       "name": "Protected scheduler secret",
@@ -72,19 +72,9 @@
       "detail": "keep both gates false until eligibility and real transactions are verified"
     },
     {
-      "name": "Verified sellable inventory",
+      "name": "Database connectivity",
       "passed": false,
-      "detail": "0 published, media-verified products with stock"
-    },
-    {
-      "name": "Published business policies",
-      "passed": false,
-      "detail": "0/4 required pages published"
-    },
-    {
-      "name": "Verified business identity",
-      "passed": false,
-      "detail": "legal identity and contact information must be verified"
+      "detail": "database query failed; details omitted"
     }
   ],
   "ready": false

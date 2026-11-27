@@ -1,14 +1,14 @@
 import {mkdirSync,writeFileSync} from 'node:fs';
 const results:{name:string;passed:boolean;detail:string}[]=[];
 function check(name:string,passed:boolean,detail:string){results.push({name,passed,detail});console.log(`${passed?'PASS':'BLOCKER'} ${name}: ${detail}`);}
-const names=['DATABASE_URL','CLERK_SECRET_KEY','NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY','APP_URL','RESEND_API_KEY','EMAIL_FROM','ABLY_API_KEY','CRON_SECRET'];
+const names=['DATABASE_URL','NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY','APP_URL','RESEND_API_KEY','EMAIL_FROM','ABLY_API_KEY','CRON_SECRET'];
 for(const name of names)check(name,Boolean(process.env[name]),process.env[name]?'present (value hidden)':'not configured');
 let publicOrigin=false,hostedDb=false;
 try{const url=new URL(process.env.APP_URL||'');publicOrigin=url.protocol==='https:'&&!['localhost','127.0.0.1'].includes(url.hostname);}catch{}
 try{const url=new URL(process.env.DATABASE_URL||'');hostedDb=!['localhost','127.0.0.1'].includes(url.hostname)&&['require','verify-full','verify-ca'].includes(url.searchParams.get('sslmode')||'');}catch{}
 check('Public HTTPS origin',publicOrigin,publicOrigin?'configured':'a public HTTPS APP_URL is required');
 check('Hosted encrypted database',hostedDb,hostedDb?'configured':'use a separate hosted PostgreSQL database with TLS');
-check('Production Clerk instance',Boolean(process.env.CLERK_SECRET_KEY?.startsWith('sk_live_')&&process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.startsWith('pk_live_')),'development keys cannot qualify a production release');
+check('Supabase authentication configured',Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL?.startsWith('https://') && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY),'real sign-in, verified email and administrator MFA must also be tested before release');
 check('Protected scheduler secret',(process.env.CRON_SECRET?.length||0)>=32,'requires at least 32 characters');
 check('Monitoring destination',Boolean(process.env.MONITORING_INGEST_URL),'configure and verify a monitoring destination');
 check('No automatic payment activation',process.env.COMMERCE_ENABLED!=='true'&&process.env.PAYPAL_ME_LIVE_APPROVED!=='true','keep both gates false until eligibility and real transactions are verified');

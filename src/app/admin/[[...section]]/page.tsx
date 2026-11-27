@@ -53,7 +53,7 @@ export default async function Admin({
         <p>
           No customer, payment or revenue data is displayed until administrator verification succeeds.
         </p>
-        {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <AdminAccess/> : <Link href="/account" className="link">
+        {process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ? <AdminAccess/> : <Link href="/account" className="link">
           Administrator sign-in
         </Link>}
       </>

@@ -1,3 +1,7 @@
+# Current authentication setup
+
+Use [Supabase Auth](SUPABASE-AUTH.md) for the approved free vercel.app address. Earlier Clerk instructions below are historical and must not be used for this migration.
+
 # Connect FORME. services
 
 No secret keys should be pasted into chat, committed to GitHub or entered into a product/payment URL field. The current `.env.local` remains local and ignored by Git.

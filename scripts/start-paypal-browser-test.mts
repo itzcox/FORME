@@ -11,7 +11,7 @@ const client = new pg.Client({ connectionString: url.toString() }); await client
 if (!(await client.query("SELECT 1 FROM pg_database WHERE datname='forme_paypal_browser'")).rowCount) await client.query('CREATE DATABASE "forme_paypal_browser"');
 await client.end(); url.pathname = "/forme_paypal_browser";
 process.env.DATABASE_URL = url.toString();
-const env = { ...process.env, DATABASE_URL: url.toString(), APP_URL: "http://127.0.0.1:3002", COMMERCE_ENABLED: "true", PAYPAL_ME_LIVE_APPROVED: "true", FORME_PAYPAL_TEST: "true", NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "", CLERK_SECRET_KEY: "", STRIPE_SECRET_KEY: "", RESEND_API_KEY: "", EMAIL_FROM: "" };
+const env = { ...process.env, DATABASE_URL: url.toString(), APP_URL: "http://127.0.0.1:3002", COMMERCE_ENABLED: "true", PAYPAL_ME_LIVE_APPROVED: "true", FORME_PAYPAL_TEST: "true", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "", NEXT_PUBLIC_SUPABASE_URL: "", STRIPE_SECRET_KEY: "", RESEND_API_KEY: "", EMAIL_FROM: "" };
 const migration = spawnSync(process.execPath, ["node_modules/prisma/build/index.js", "migrate", "deploy"], { env, stdio: "inherit" });
 if (migration.status !== 0) process.exit(1);
 const { database } = await import("../src/lib/db"); const db = database(); const run = randomUUID();

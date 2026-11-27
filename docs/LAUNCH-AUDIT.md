@@ -124,3 +124,11 @@ The owner explicitly requires final confirmation before public publishing, live 
 Raw results: `docs/repair/launch-preflight.json`, `production-browser-tests.json`, `dependency-audit.json`, `paypal-me-database-tests.json`, `activity-database-tests.json`, `database-tests.json`, `merchant-account-tests.json`, `backup-restore-test.json`, and `activity-latency-{desktop,tablet,mobile}.json`.
 
 Local screenshots: `shots/production-home-{desktop,tablet,mobile}.png`, `production-empty-bags-{desktop,tablet,mobile}.png`, `activity-console-{desktop,tablet,mobile}.png`, `paypal-checkout-{desktop,tablet,mobile}.png` and `paypal-order-{desktop,tablet,mobile}.png`. Paid invoice fixture: `shots/paypal-me-invoice-test.pdf`. These artifacts are local test evidence, not real customer records or a public deployment.
+
+## Supabase migration (18 November 2026)
+
+Clerk has been replaced in application code with Supabase SSR authentication so the approved free Vercel hostname can be used. See SUPABASE-AUTH.md for setup, ownership migration limits and evidence. Production remains blocked until actual user email verification, TOTP, administrator authorization, production environment configuration and remaining launch checks are completed. No deployment or live commerce activation was performed.
+
+## Vercel preview preparation, 27 November 2026
+
+The owner requested a Vercel launch. The preflight still fails: email, scheduler secret, monitoring, inventory/policies/business verification and real administrator/commerce verification remain incomplete. Prepare only a Vercel-authenticated preview, with COMMERCE_ENABLED=false, PAYPAL_ME_LIVE_APPROVED=false and SITE_INDEXABLE=false. Do not promote this as a production-ready store. Preview has no production database or authentication credentials; the catalog correctly remains empty and sign-in unavailable. Existing design is preserved. Vercel Node was corrected from 26.x to the project's 24.x; the build now explicitly uses the previously verified webpack compiler. All 66 unit tests pass. Hosted build/runtime checks are recorded separately when complete.

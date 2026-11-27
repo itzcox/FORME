@@ -1,0 +1,38 @@
+{
+  "results": [
+    {
+      "device": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "centered": true,
+      "noOverflow": true,
+      "emptyFormBlocked": true,
+      "signupAndRecovery": true,
+      "seriousAccessibilityViolations": 0
+    },
+    {
+      "device": "tablet",
+      "width": 768,
+      "height": 1024,
+      "centered": true,
+      "noOverflow": true,
+      "emptyFormBlocked": true,
+      "signupAndRecovery": true,
+      "seriousAccessibilityViolations": 0
+    },
+    {
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "centered": true,
+      "noOverflow": true,
+      "emptyFormBlocked": true,
+      "signupAndRecovery": true,
+      "seriousAccessibilityViolations": 0
+    }
+  ],
+  "signedOutAdminDenied": true,
+  "callbackNoExternalRedirect": true,
+  "pageErrors": [],
+  "realSignupMfaAndEmail": "NOT TESTED: user action required"
+}

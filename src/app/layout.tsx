@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
-import { ClerkProvider } from "@clerk/nextjs";
+
 import { StoreProvider } from "@/components/store";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -38,6 +38,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </StoreProvider>
   );
   return <html lang="en" data-type="product"><body className={`${sans.variable} ${serif.variable}`}>
-    {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <ClerkProvider>{content}</ClerkProvider> : content}
+    {content}
   </body></html>;
 }

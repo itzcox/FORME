@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {AccountSignOut} from '@/components/account-sign-out';
 import { notFound } from "next/navigation";
-import { SignIn, UserProfile } from "@clerk/nextjs";
+import {AccountAuth} from "@/components/account-auth";
 import { Catalog } from "@/components/catalog";
 import { Checkout } from "@/components/checkout";
 import { products } from "@/lib/products";
@@ -133,7 +133,7 @@ export default async function Route({
       </article>
     );
   if (root === "account") {
-    if (!process.env.CLERK_SECRET_KEY)
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
       return (
         <article className="prose">
           <h1>Your FORME.</h1>
@@ -150,10 +150,11 @@ export default async function Route({
     if (!user)
       return (
         <div className="page auth-page">
-          <SignIn routing="hash" />
+          {query.auth_error && <p role="alert">Your confirmation link could not be verified. Request a new link and open it in this browser.</p>}
+          <AccountAuth />
         </div>
       );
-    if (path[1] === "settings" || path.length === 1)
+    if (path[1] === "settings" || path[1] === "reset" || path.length === 1)
       return (
         <div className="page">
           <h1 className="page-title">Your FORME.</h1>
@@ -164,7 +165,7 @@ export default async function Route({
             <Link href="/admin" className="link">Admin control center</Link>
             <AccountSignOut />
           </nav>
-          <div className="account-profile"><UserProfile routing="hash" /></div>
+          <div className="account-profile"><AccountAuth signedIn email={user.email} reset={path[1] === "reset"} /></div>
         </div>
       );
     if (path[1] === "orders") {

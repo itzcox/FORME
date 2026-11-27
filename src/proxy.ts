@@ -1,27 +1,18 @@
-import { clerkMiddleware } from "@clerk/nextjs/server";
-import {isLoopbackSelfRewrite} from '@/lib/loopback-rewrite';
-import {
-  NextResponse,
-  type NextRequest,
-  type NextFetchEvent,
-} from "next/server";
-const handler = clerkMiddleware();
-export default async function proxy(req: NextRequest, event: NextFetchEvent) {
-  if (!process.env.CLERK_SECRET_KEY) return NextResponse.next();
-  const response = await handler(req, event);
-  const rewrite = response?.headers.get('x-middleware-rewrite');
-  if (response && rewrite) {
-    if (isLoopbackSelfRewrite(req.url,rewrite)) {
-      // Clerk's self-rewrite can be treated as an external proxy across loopback host aliases.
-      response.headers.delete('x-middleware-rewrite');
-      response.headers.set('x-middleware-next','1');
-    }
-  }
-  return response;
+import {createServerClient} from '@supabase/ssr';
+import {NextResponse,type NextRequest} from 'next/server';
+import {authConfigured,authConfig} from '@/lib/supabase/config';
+export default async function proxy(request:NextRequest){
+ let response=NextResponse.next({request});
+ if(!authConfigured())return response;
+ const {url,key}=authConfig();
+ const client=createServerClient(url,key,{cookies:{getAll:()=>request.cookies.getAll(),setAll(values){
+  for(const {name,value} of values)request.cookies.set(name,value);
+  response=NextResponse.next({request});
+  for(const {name,value,options} of values)response.cookies.set(name,value,options);
+  response.headers.set('Cache-Control','private, no-store');
+ }}});
+ // Provider outages must not take public browsing down; protected handlers fail closed.
+ try{await client.auth.getClaims();}catch{}
+ return response;
 }
-export const config = {
-  matcher: [
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico)).*)",
-    "/(api|trpc)(.*)",
-  ],
-};
+export const config={matcher:['/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico)).*)','/(api|trpc)(.*)']};

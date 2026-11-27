@@ -1,5 +1,5 @@
 {
-  "latencyMs": 3160,
+  "latencyMs": 2627,
   "transport": "4-second database polling",
   "data": "real browser events in isolated test database",
   "consoleAuthorization": "test-browser interception; actual unauthenticated endpoint returned 403",

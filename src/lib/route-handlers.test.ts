@@ -58,7 +58,7 @@ const checkoutRequest = (body: Record<string,unknown>) => request({shippingMetho
 const line = { productId: "p1", size: "M", color: "Ink", quantity: 2 };
 const order = {
   id: "o1",
-  createdAt: new Date("2026-11-18T00:00:00Z"),
+  createdAt: new Date(),
   paymentStatus: "PENDING",
   currency: "usd",
   subtotal: 10000,
