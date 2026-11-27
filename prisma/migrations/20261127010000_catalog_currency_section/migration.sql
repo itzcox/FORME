@@ -1,0 +1,2 @@
+ALTER TABLE "Product" ADD COLUMN "currency" TEXT NOT NULL DEFAULT 'USD';
+ALTER TABLE "Product" ADD COLUMN "section" TEXT;

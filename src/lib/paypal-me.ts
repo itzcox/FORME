@@ -40,7 +40,7 @@ export async function createPaypalQuote(input: QuoteInput, ownerHash: string, db
   const items: Line[] = [];
   for (const line of consolidate(input.items)) {
     const variant = await db.productVariant.findUnique({ where: { productId_size_color: { productId: line.productId, size: line.size, color: line.color } }, include: { product: true } });
-    if (!variant?.product.published || !variant.product.mediaVerified || variant.product.price < 10000 || variant.stock < line.quantity) throw new HttpError(409, "A selected piece or quantity is unavailable.");
+    if (!variant?.product.published || !variant.product.mediaVerified || variant.product.price < 10000 || (variant.product.currency||'USD')!=='USD' || variant.stock < line.quantity) throw new HttpError(409, "A selected piece or quantity is unavailable.");
     if(process.env.NODE_ENV==='production'&&(!variant.product.images.length||!variant.product.images.every(controlledProductImage)))throw new HttpError(409,'Product media is not approved for sale.');
     items.push({ productId: variant.productId, variantId: variant.id, sku: variant.sku, name: variant.product.name, size: variant.size, color: variant.color, price: variant.product.price, quantity: line.quantity, taxCode: variant.product.taxCode });
   }
@@ -90,7 +90,7 @@ export async function createPaypalOrder(input: { quoteId: string; requestKey: st
     if (!shipping?.active || shipping.amount !== quote.shippingAmount) throw new HttpError(409, "Shipping changed. Review an updated total.");
     for (const line of quote.items) {
       const variant = await tx.productVariant.findUnique({ where: { id: line.variantId }, include: { product: true } });
-      if (!variant?.product.published || !variant.product.mediaVerified || variant.product.price !== line.price || variant.product.taxCode !== line.taxCode) throw new HttpError(409, "A piece changed. Review an updated total.");
+      if (!variant?.product.published || !variant.product.mediaVerified || (variant.product.currency||'USD')!=='USD' || variant.product.price !== line.price || variant.product.taxCode !== line.taxCode) throw new HttpError(409, "A piece changed. Review an updated total.");
       const held = await tx.productVariant.updateMany({ where: { id: line.variantId, stock: { gte: line.quantity } }, data: { stock: { decrement: line.quantity } } });
       if (held.count !== 1) throw new HttpError(409, "A selected quantity is no longer available.");
     }

@@ -17,6 +17,8 @@ export const products = cache(async function products(): Promise<Product[]> {
     category: p.category,
     department: p.department,
     price: p.price,
+    currency:p.currency,
+    section:p.section||undefined,
     material: p.material,
     description: p.description,
     images: p.images,

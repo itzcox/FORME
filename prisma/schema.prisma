@@ -14,6 +14,8 @@ model Product {
  department String
  material String
  price Int
+ currency String @default("USD")
+ section String?
  images String[]
  published Boolean @default(false)
  createdAt DateTime @default(now())

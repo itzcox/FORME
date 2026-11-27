@@ -155,6 +155,12 @@ describe("checkout handler with mocked services (not database or payment integra
       "checkout-o1",
     );
   });
+  it("does not charge a GBP catalog price as USD", async () => {
+    mocks.tx.productVariant.findUnique.mockResolvedValue({id:'v1',sku:'SKU',size:'M',color:'Ink',product:{published:true,mediaVerified:true,price:15000,currency:'GBP',name:'Test piece'}});
+    expect((await checkout(checkoutRequest({items:[line]}))).status).toBe(409);
+    expect(mocks.tx.productVariant.updateMany).not.toHaveBeenCalled();
+    expect(mocks.createSession).not.toHaveBeenCalled();
+  });
   it("does not start payment when stock is insufficient", async () => {
     mocks.tx.productVariant.findUnique.mockResolvedValue({
       id: "v1",

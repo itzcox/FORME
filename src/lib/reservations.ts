@@ -34,7 +34,7 @@ export async function reserveOrder(db:Db,input:ReservationInput) {
     const lines=[];
     for(const item of items) {
       const variant=await tx.productVariant.findUnique({where:{productId_size_color:{productId:item.productId,size:item.size,color:item.color}},include:{product:true}});
-      if(!variant||!variant.product.published||!variant.product.mediaVerified||variant.product.price<10000)throw new Error('A selected piece is unavailable');
+      if(!variant||!variant.product.published||!variant.product.mediaVerified||variant.product.price<10000||(variant.product.currency||'USD')!=='USD')throw new Error('A selected piece is unavailable');
       if(process.env.NODE_ENV==='production'&&(!variant.product.images.length||!variant.product.images.every(controlledProductImage)))throw new Error('Product media is not approved for sale');
       const updated=await tx.productVariant.updateMany({where:{id:variant.id,stock:{gte:item.quantity}},data:{stock:{decrement:item.quantity}}});
       if(updated.count!==1)throw new Error('A selected size is out of stock');
